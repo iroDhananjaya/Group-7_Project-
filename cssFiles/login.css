@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght,YOPQ@100..900,40..300&display=swap');
+
+body {
+    border: 2px solid white;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #000097, #5600C7, #07045A);
+    display: flex;
+    flex-direction: column;
+    padding: 1% 5% 5% 5%;
+    justify-content: center;
+    align-items: center;
+    height: 70vh;
+}
+
+#headRibbon {
+    margin-top: 0;
+    display: flex;
+    flex-direction: row;
+    border: 2px solid white;
+    width: 100%;
+}
+#headRibbon #logo{
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    color: white;
+    width: 40vw;
+    font-family: kumbh Sans,'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: bold;
+    gap:4%;
+}
+#headRibbon #logo p{
+    font-size: clamp(20px,35vw,15px);
+    margin: 0;
+}
+#headRibbon #logo span{
+    font-size: 40%;
+    margin-top: 0;
+}
+
+#loginContainer {
+    margin-top: 5%;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+#loginContainer h1 {
+    color: white;
+    font-size: 44px;
+    font-family: kumbh Sans;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#loginContainer h5 {
+    margin-top: 0;
+    color: hsl(0, 0%, 70.2%);
+    font-size: 16px;
+    font-family: kumbh Sans;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.loginBtns {
+    font-family: kumbh Sans;
+    display: flex;
+    margin-top: 5%;
+    margin-bottom: 5%;
+    flex-direction: row;
+    background-color: white;
+    width: 100%;
+    border-radius: 25px;
+}
+.loginBtns:hover {
+    background-color: #E5E7EB;
+    cursor: pointer;
+}
+.loginBtns img {
+    width: 13%;
+    margin: 3%;
+}
+
+#adminBtnText {
+    height: 15%;
+    margin: 0;
+}
+
+.loginBtns h3 {
+    text-align: left;
+    font-size: 160%;
+    margin-top: 18%;
+    margin-bottom: 0;
+}
+
+.loginBtns p {
+    margin: 0;
+    color: #6B7280;
+}
