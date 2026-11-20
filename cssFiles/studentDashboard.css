@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght,YOPQ@100..900,40..300&display=swap');
+
+/*  ---- Body ----- */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Kumbh Sans', Arial, sans-serif;
+    background: linear-gradient(to right, #000097, #5600C7, #07045A);
+    color: white;
+}
+/* ----- Top ribbon the navigation bar ----- */
+.topbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 5%;
+    background-color: white;
+    border-radius: 0 0 20px 20px;
+}
+.brand {
+    height: 44px;
+}
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 14px;
+    font-weight: bold;
+}
+.nav a,
+.nav-item {
+    color: #111827;
+    text-decoration: none;
+}
+.nav a.nav-home {
+    background-color: #5600C7;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 8px;
+}
+.nav-item:hover {
+    color: #5600C7;
+    cursor: pointer;
+}
+
