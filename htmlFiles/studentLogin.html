@@ -22,22 +22,21 @@
             <h1>Student Login</h1>
             <h5>Enter Username and Password to get access to the system</h5>
             <div id="loginForm">
-                <form action="/Group-7_Project-/phpFiles/studentLogin.php" method="POST">
                     <div class="inputField">
-                        <div class="inputLabel"><label for="username">Username</label></div>
-                        <input type="text" id="Studentusername" name="username" placeholder="Enter your Student username" class="loginInput" required>
+                        <div class="inputLabel"><label for="Studentemail">Username</label></div>
+                        <input type="email" id="Studentemail" name="username" placeholder="Enter your Email as username" class="loginInput" required>
                     </div>
                     <div class="inputField">
-                        <div class="inputLabel"><label for="password">Password</label></div>
+                        <div class="inputLabel"><label for="Studentpassword">Password</label></div>
                         <input type="password" id="Studentpassword" name="password" placeholder="Enter your Student password" class="loginInput" required>
                     </div>
-                    <button type="submit">Login</button>
-                </form>
+                    <button type="button" id="signInBtn">Login</button>
             </div>
         </div>
         <div id="footer">
             <p>&copy; 2026 Group 07. All rights reserved.</p>
         </div>
-        <script src="/Group-7_Project-/jsFiles/login.js"></script>
+        <!-- <script src="/Group-7_Project-/jsFiles/login.js"></script> -->
+        <script type="module" src="/Group-7_Project-/jsFiles/studentLogin.js"></script>
     </body>
 </html>

@@ -12,8 +12,8 @@
     <nav class="nav">
       <a class="nav-home" href="studentDashboard.html">Home</a>
       <span class="nav-item" id="userName">Student</span>
-      <a class="nav-item" href="login.html">Switch Roles</a>
-      <a class="nav-item" href="login.html" id="signOut">Sign Out</a>
+      <div class="nav-item" id="switchRoles">Switch Roles</div>
+      <div  class="nav-item" id="signOut">Sign Out</div>
     </nav>
   </header>
   <!-- Main Dashboard Content -->
@@ -25,7 +25,7 @@
         <button class="arrow" id="prevMonth" aria-label="Previous month">&#9664;</button>
         <div class="month-label">
             <strong id="monthTitle">October 2026</strong>
-            <span id="monthHint">Current month</span>
+            <span id="monthHint" style="display: none;">Current month</span>
         </div>
         <button class="arrow" id="nextMonth" aria-label="Next month">&#9654;</button>
     </section>
@@ -62,11 +62,8 @@
   </main>
 
   <footer class="footer">&copy; 2026, Group 07. All Rights Reserved.</footer>
-  <script src="../jsFiles/studentDashboard.js"></script>
-
-
-
-
-
+  <!-- <script src="../jsFiles/studentDashboard.js"></script> -->
+  <script type="module" src="../jsFiles/signout.js"></script>
+  <script type="module" src="../jsFiles/studentDashboard1.js"></script>
 </body>
 </html>
