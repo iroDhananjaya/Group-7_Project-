@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght,YOPQ@100..900,40..300&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inder&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Kumbh+Sans:wght,YOPQ@100..900,40..300&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap');
 
 body {
     border: 2px solid white;
@@ -9,7 +9,7 @@ body {
     padding: 1% 5% 5% 5%;
     justify-content: center;
     align-items: center;
-    height: 70vh;
+    height: auto;
 }
 
 #headRibbon {
@@ -18,6 +18,7 @@ body {
     flex-direction: row;
     border: 2px solid white;
     width: 100%;
+    justify-content: space-between;
 }
 #headRibbon #logo{
     align-items: center;
@@ -37,7 +38,31 @@ body {
     font-size: 40%;
     margin-top: 0;
 }
-
+#ribbonText{
+    display: flex;
+    flex-direction: row;
+    width:20%;
+    margin-right: 0;
+}
+#Htext1{
+    font-size: 50%;
+    color: white;
+    margin-right: 5%;
+    width:clamp(70px, 5vw, 90px);
+    height: 55%;
+    margin-top: auto;
+    margin-bottom: auto;
+    text-align: center;
+    align-content: center;
+    background-color: hsla(0, 0%, 100%, 0.0784);
+    border-radius: 50px;
+}
+#Htext2{
+    font-size: 8px;
+    color: hsla(0, 0%, 100%, 0.702);
+    margin-top: auto;
+    margin-bottom: auto;
+}
 #loginContainer {
     margin-top: 5%;
     align-items: center;
@@ -57,7 +82,7 @@ body {
     margin-top: 0;
     color: hsl(0, 0%, 70.2%);
     font-size: 16px;
-    font-family: kumbh Sans;
+    font-family: 'kumbh Sans', sans-serif;
     font-weight: bold;
     margin-bottom: 10px;
 }
@@ -96,4 +121,11 @@ body {
 .loginBtns p {
     margin: 0;
     color: #6B7280;
+}
+#footer {
+    margin-top: 5%;
+    text-align: center;
+    color: hsl(0, 0%, 70.2%);
+    font-size: 14px;
+    font-family: 'kumbh sans', sans-serif;
 }
