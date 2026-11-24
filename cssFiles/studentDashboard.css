@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght,YOPQ@100..900,40..300&display=swap');
+
+/* ----- Common Body ----*/
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Kumbh Sans', Arial, sans-serif;
+    background: linear-gradient(to right, #000097, #5600C7, #07045A);
+    color: white;
+}
+/* ---------- Top ribbon Navigation bar ---------- */
+.topbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 5%;
+    background-color: white;
+    border-radius: 0 0 20px 20px;
+}
+.brand {
+    height: 44px;
+}
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 14px;
+    font-weight: bold;
+}
+.nav a,
+.nav-item {
+    color: #111827;
+    text-decoration: none;
+}
+.nav a.nav-home {
+    background-color: #5600C7;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 8px;
+}
+.nav-item:hover {
+    color: #5600C7;
+    cursor: pointer;
+}
+/* ---------- Page ---------- */
+.page {
+    flex: 1;
+    width: 100%;
+    max-width: 860px;
+    box-sizing: border-box;
+    margin: 5% auto 0 auto;
+    padding: 0 5%;
+}
+.kicker {
+    margin: 0;
+    font-size: 14px;
+    font-weight: bold;
+    color: hsl(0, 0%, 70.2%);
+}
+.kicker.dark {
+    color: #6B7280;
+}
+.page h1 {
+    margin: 4px 0 20px 0;
+    font-size: 44px;
+    font-weight: bold;
+}
+
+/* ---- Month selector ---- */
+.month-bar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    color: #111827;
+    border-radius: 25px;
+    padding: 14px 20px;
+    margin-bottom: 16px;
+}
+.month-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.month-label strong {
+    font-size: 22px;
+}
+.month-label span {
+    font-size: 12px;
+    color: #6B7280;
+}
+.arrow {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #6B7280;
+    cursor: pointer;
+}
+.arrow:hover {
+    color: #5600C7;
+}
+.arrow:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+
+/* ---------- Stat cards ---------- */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+}
+.card {
+    background-color: white;
+    color: #111827;
+    border-radius: 25px;
+    padding: 18px;
+}
+.stat {
+    text-align: center;
+}
+.stat h2 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: bold;
+    color: #6B7280;
+}
+.big {
+    margin: 8px 0;
+    font-size: 52px;
+    font-weight: bold;
+}
+.green {
+    color: #0A9A3C;
+}
+.red {
+    color: #C40000;
+}
+.stat small {
+    font-size: 11px;
+    color: #6B7280;
+}
+
+/* ---------- Chart ---------- */
+.chart-head {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+}
+.chart-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: bold;
+}
+.pill {
+    background-color: #E5E7EB;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 999px;
+}
+.chart {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-around;
+    height: 200px;
+    padding: 0 10px;
+    background: repeating-linear-gradient(to top, #E5E7EB 0 1px, transparent 1px 25%), #F9FAFB;
+    border: 1px solid #E5E7EB;
+}
+.bar-col {
+    flex: 0 0 12%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+.bar {
+    width: 100%;
+    background-color: #0A9A3C;
+    border-radius: 4px 4px 0 0;
+    transition: height 0.4s ease;
+}
+.bar-value {
+    margin-bottom: 3px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #0A9A3C;
+}
+.axis-title {
+    margin: 8px 0 0 0;
+    text-align: center;
+    font-size: 11px;
+    color: #6B7280;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    text-align: center;
+    font-size: 10px;
+    padding: 36px 0 16px 0;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+    .nav-item {
+        display: none;
+    }
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}

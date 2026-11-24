@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Dashboard | Prefects 2026</title>
+  <link rel="stylesheet" href="../cssFiles/studentDashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <img class="brand" src="../pictures/brandMark.png" alt="Prefects 2026">
+    <nav class="nav">
+      <a class="nav-home" href="studentDashboard.html">Home</a>
+      <span class="nav-item" id="userName">Student</span>
+      <a class="nav-item" href="login.html">Switch Roles</a>
+      <a class="nav-item" href="login.html" id="signOut">Sign Out</a>
+    </nav>
+  </header>
+  <!-- Main Dashboard Content -->
+  <main class="page">
+    <p class="kicker">Attendance Report</p>
+    <h1>Monthly Summary</h1>
+
+    <section class="month-bar" aria-label="Choose month">
+        <button class="arrow" id="prevMonth" aria-label="Previous month">&#9664;</button>
+        <div class="month-label">
+            <strong id="monthTitle">October 2026</strong>
+            <span id="monthHint">Current month</span>
+        </div>
+        <button class="arrow" id="nextMonth" aria-label="Next month">&#9654;</button>
+    </section>
+
+    <section class="stats">
+        <div class="card stat">
+            <h2>On time</h2>
+            <p class="big green" id="onTime">0</p>
+            <small class="monthText"></small>
+        </div>
+        <div class="card stat">
+            <h2>Attendance Percentage</h2>
+            <p class="big green" id="percent">0%</p>
+            <small class="monthText"></small>
+        </div>
+        <div class="card stat">
+            <h2>Late</h2>
+            <p class="big red" id="late">0</p>
+            <small class="monthText"></small>
+        </div>
+    </section>
+
+    <section class="card chart-card">
+        <div class="chart-head">
+            <div>
+                <p class="kicker dark">Attendance</p>
+                <h2 class="chart-title">On-time attendance in this month</h2>
+            </div>
+            <span class="pill" id="totalMarked">Total marked: 0</span>
+        </div>
+        <div class="chart" id="chart" role="img" aria-label="On-time attendance per week"></div>
+        <p class="axis-title">Week number</p>
+    </section>
+  </main>
+
+  <footer class="footer">&copy; 2026, Group 07. All Rights Reserved.</footer>
+  <script src="../jsFiles/studentDashboard.js"></script>
+
+
+
+
+
+</body>
+</html>
