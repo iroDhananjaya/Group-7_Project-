@@ -45,6 +45,12 @@ body {
     color: #5600C7;
     cursor: pointer;
 }
+.HRibbonIcons {
+    height: 16px;
+    margin-right: 6px;
+    margin-top:auto;
+    margin-bottom:auto;
+}
 /* ---------- Page ---------- */
 .page {
     flex: 1;
