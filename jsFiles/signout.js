@@ -14,6 +14,6 @@ signOutButton.addEventListener('click', async () => {
         window.alert('Signed out successfully!');
         alert('Signed out successfully!');
         // Redirect to the login page or perform other actions after successful sign-out
-        window.location.href = '/Group-7_Project-/htmlFiles/login.html';
+        window.location.href = '/Group-7_Project-/index.html'; // Redirect to student login page
     }
 });
