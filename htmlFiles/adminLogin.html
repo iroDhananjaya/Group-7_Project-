@@ -22,22 +22,23 @@
             <h1>Admin Login</h1>
             <h5>Enter Username and Password to get access to the system</h5>
             <div id="loginForm">
-                <form action="/Group-7_Project-/phpFiles/adminLogin.php" method="POST">
+                <form id="adminLoginForm">
                     <div class="inputField">
-                        <div class="inputLabel"><label for="username">Username</label></div>
-                        <input type="text" id="Adminusername" name="username" placeholder="Enter your Admin username" class="loginInput" required>
+                        <div class="inputLabel"><label for="Adminusername">Email</label></div>
+                        <input type="email" id="Adminusername" name="email" placeholder="Enter your Admin email" class="loginInput" required>
                     </div>
                     <div class="inputField">
-                        <div class="inputLabel"><label for="password">Password</label></div>
+                        <div class="inputLabel"><label for="Adminpassword">Password</label></div>
                         <input type="password" id="Adminpassword" name="password" placeholder="Enter your Admin password" class="loginInput" required>
                     </div>
                     <button type="submit">Login</button>
+                    <p id="loginError" role="alert" hidden></p>
                 </form>
             </div>
         </div>
         <div id="footer">
             <p>&copy; 2026 Group 07. All rights reserved.</p>
         </div>
-        <script src="/Group-7_Project-/jsFiles/login.js"></script>
+        <script type="module" src="/Group-7_Project-/jsFiles/adminLogin.js"></script>
     </body>
 </html>

@@ -1,9 +1,4 @@
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
-
-const supabaseUrl = 'https://xewfrarpunfulqldtbwt.supabase.co';
-const supabaseKey = 'sb_publishable_xZyC0fLSfLwK2VpRHPugVw_7w8nDKLY';
-
-const supabase = createClient(supabaseUrl, supabaseKey);
+import { supabase } from './supabaseClient.js';
 
 const monthTitle = document.getElementById('monthTitle');
 const onTimeCount = document.getElementById('onTime');
