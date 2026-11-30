@@ -1,5 +1,6 @@
 import { supabase } from './supabaseClient.js';
 
+const userName = document.getElementById('userName');
 const monthTitle = document.getElementById('monthTitle');
 const onTimeCount = document.getElementById('onTime');
 const percentage = document.getElementById('percent');
@@ -10,8 +11,6 @@ const nextMonthBtn = document.getElementById('nextMonth');
 const monthHint = document.getElementById('monthHint');
 const monthLabels = document.querySelectorAll('.monthText');
 const chart = document.getElementById('chart');
-
-const userName = document.getElementById('userName');
 
 const currentMonth = new Date();
 currentMonth.setDate(1);
@@ -54,6 +53,7 @@ async function displayUserName(element) {
         element.textContent = student.full_name;
     }
 }
+
 displayUserName(userName).catch((error) => {
     console.error('Error loading student name:', error);
 });

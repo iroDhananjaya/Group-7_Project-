@@ -21,7 +21,9 @@ body {
     border-radius: 0 0 20px 20px;
 }
 .brand {
-    height: 44px;
+    height: 90px;
+    margin:0px;
+    border-radius: 50px;
 }
 .nav {
     display: flex;
@@ -50,6 +52,12 @@ body {
 .nav-item:hover {
     color: #5600C7;
     cursor: pointer;
+}
+.HRibbonIcons {
+    height: 16px;
+    margin-right: 6px;
+    margin-top:auto;
+    margin-bottom:auto;
 }
 /* ---------- Page ---------- */
 .page {
