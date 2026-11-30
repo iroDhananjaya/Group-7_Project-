@@ -45,9 +45,11 @@ body {
     color: #5600C7;
     cursor: pointer;
 }
-.nav-item img {
-    height: 18px;
-    width: auto;
+.HRibbonIcons {
+    height: 16px;
+    margin-right: 6px;
+    margin-top:auto;
+    margin-bottom:auto;
 }
 /* ---------- Page ---------- */
 .page {
