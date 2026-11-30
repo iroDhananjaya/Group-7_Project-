@@ -28,3 +28,11 @@ The scanner and attendance dashboard use the Supabase project configured in
 Scans before 7:00 AM Asia/Colombo are recorded as `early`; scans at or after
 7:00 AM are recorded as `late`. Attendance is limited to one record per student
 per Colombo-local calendar day.
+
+## Populate existing student display names
+
+Apply `supabase/migrations/202611290002_sync_student_display_names.sql` in the
+project SQL Editor. It matches `auth.users.email` to `public.students.email`
+and copies `students.full_name` into the Auth user's `full_name`, `name`, and
+`display_name` metadata fields. Run it again after adding or updating student
+names to synchronize existing users.

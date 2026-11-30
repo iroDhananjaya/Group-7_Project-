@@ -64,3 +64,10 @@ h1{
   border-radius: 12px;
   cursor: pointer;
 }
+
+@media screen and (max-width: 768px) {
+    body {
+        padding: 5% 10%;
+    }
+    
+}

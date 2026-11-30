@@ -11,12 +11,52 @@ const monthHint = document.getElementById('monthHint');
 const monthLabels = document.querySelectorAll('.monthText');
 const chart = document.getElementById('chart');
 
+const userName = document.getElementById('userName');
+
 const currentMonth = new Date();
 currentMonth.setDate(1);
 currentMonth.setHours(0, 0, 0, 0);
 
 let viewedMonth = new Date(currentMonth);
 let latestRequest = 0;
+
+async function displayUserName(element) {
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError) {
+        throw authError;
+    }
+
+    if (!user) {
+        return;
+    }
+
+    const fallbackName = user.user_metadata?.full_name
+        || user.user_metadata?.name
+        || user.email
+        || 'Student';
+    element.textContent = fallbackName;
+
+    if (!user.email) {
+        return;
+    }
+
+    const { data: student, error } = await supabase
+        .from('students')
+        .select('full_name')
+        .eq('email', user.email)
+        .maybeSingle();
+
+    if (error) {
+        throw error;
+    }
+
+    if (student?.full_name) {
+        element.textContent = student.full_name;
+    }
+}
+displayUserName(userName).catch((error) => {
+    console.error('Error loading student name:', error);
+});
 
 function isCurrentMonth(date) {
     return date.getFullYear() === currentMonth.getFullYear() &&
