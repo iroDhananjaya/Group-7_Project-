@@ -1,202 +1,217 @@
 import { supabase } from './supabaseClient.js';
 
 const userName = document.getElementById('userName');
-const monthTitle = document.getElementById('monthTitle');
+const dayTitle = document.getElementById('dayTitle');
 const onTimeCount = document.getElementById('onTime');
 const percentage = document.getElementById('percent');
 const lateCount = document.getElementById('late');
 const totalMarked = document.getElementById('totalMarked');
-const prevMonthBtn = document.getElementById('prevMonth');
-const nextMonthBtn = document.getElementById('nextMonth');
-const monthHint = document.getElementById('monthHint');
+const prevDayBtn = document.getElementById('prevDay');
+const nextDayBtn = document.getElementById('nextDay');
+const dayHint = document.getElementById('dayHint');
 const monthLabels = document.querySelectorAll('.monthText');
 const chart = document.getElementById('chart');
+const onTimeList = document.getElementById('onTimeList');
+const lateList = document.getElementById('lateList');
 
-const currentMonth = new Date();
-currentMonth.setDate(1);
-currentMonth.setHours(0, 0, 0, 0);
+const currentDay = new Date();
+currentDay.setHours(0, 0, 0, 0);
+let viewedDay = new Date(currentDay);
 
-let viewedMonth = new Date(currentMonth);
-let latestRequest = 0;
+function toDateOnly(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
 
-async function displayUserName(element) {
+function formatDay(date) {
+    return date.toLocaleDateString('en-GB', {
+        year: 'numeric',
+        month: 'long',
+        day: '2-digit'
+    });
+}
+
+function isCurrentDay(date) {
+    return date.getFullYear() === currentDay.getFullYear()
+        && date.getMonth() === currentDay.getMonth()
+        && date.getDate() === currentDay.getDate();
+}
+
+const colomboTimeFormatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Colombo',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+});
+
+function formatColomboTime(markedDate) {
+    if (!markedDate) {
+        return '_';
+    }
+
+    const timestamp = typeof markedDate === 'string'
+        && !/(?:Z|[+-]\d{2}:?\d{2})$/i.test(markedDate)
+        ? `${markedDate.replace(' ', 'T')}Z`
+        : markedDate;
+    const date = new Date(timestamp);
+    if (Number.isNaN(date.getTime())) {
+        return '_';
+    }
+
+    return colomboTimeFormatter.format(date);
+}
+
+prevDayBtn.addEventListener('click', () => {
+    viewedDay = new Date(viewedDay.getFullYear(), viewedDay.getMonth(), viewedDay.getDate() - 1);
+    updateDay();
+});
+nextDayBtn.addEventListener('click', () => {
+    if (!isCurrentDay(viewedDay)) {
+        viewedDay = new Date(viewedDay.getFullYear(), viewedDay.getMonth(), viewedDay.getDate() + 1);
+        updateDay();
+    }
+});
+
+async function initializeDashboard() {
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError) {
         throw authError;
     }
-
-    if (!user) {
-        return;
+    if (!user?.email) {
+        throw new Error('User is not authenticated');
     }
-
-    const fallbackName = user.user_metadata?.full_name
-        || user.user_metadata?.name
-        || user.email
-        || 'Student';
-    element.textContent = fallbackName;
-
-    if (!user.email) {
-        return;
-    }
-
-    const { data: student, error } = await supabase
-        .from('students')
-        .select('full_name')
-        .eq('email', user.email)
-        .maybeSingle();
-
-    if (error) {
-        throw error;
-    }
-
-    if (student?.full_name) {
-        element.textContent = student.full_name;
+    console.log('User is authenticated');
+    if (userName) {
+        userName.textContent = user.email;
     }
 }
 
-displayUserName(userName).catch((error) => {
-    console.error('Error loading student name:', error);
-});
-
-function isCurrentMonth(date) {
-    return date.getFullYear() === currentMonth.getFullYear() &&
-        date.getMonth() === currentMonth.getMonth();
-}
-
-async function getAttendanceCount(start, end, status) {
-    let query = supabase
+async function getOnTimeCount() {
+    const { data: onTimeData, error } = await supabase
         .from('attendance')
-        .select('student_id', { count: 'exact', head: true })
-        .gte('marked_date', start.toISOString())
-        .lt('marked_date', end.toISOString());
-
-    if (status) {
-        query = query.eq('status', status);
-    }
-
-    const { count, error } = await query;
-    if (error) {
-        throw error;
-    }
-
-    return count ?? 0;
-}
-
-async function getOnTimeAttendanceDates(start, end) {
-    const { data, error } = await supabase
-        .from('attendance')
-        .select('marked_date')
+        .select('attendance_id')
         .eq('status', 'early')
-        .gte('marked_date', start.toISOString())
-        .lt('marked_date', end.toISOString());
+        .eq('attendance_day', toDateOnly(viewedDay));
+
+    if(onTimeData){
+        onTimeCount.textContent = onTimeData.length;
+    }
+    
+    if (error) {
+        throw error;
+    }
+}
+
+async function getLateCount() {
+    const { data: lateData, error } = await supabase
+        .from('attendance')
+        .select('attendance_id')
+        .eq('status', 'late')
+        .eq('attendance_day', toDateOnly(viewedDay));
+
+    if(lateData){
+        lateCount.textContent = lateData.length;
+    }
 
     if (error) {
         throw error;
     }
-
-    return data.map((record) => record.marked_date);
 }
 
-function drawChart(attendanceDates, daysInMonth) {
-    const weekCount = Math.ceil(daysInMonth / 7);
-    const weeklyCounts = Array(weekCount).fill(0);
+async function updateDay() {
+    const dateOnly = toDateOnly(viewedDay);
+    const label = formatDay(viewedDay);
 
-    attendanceDates.forEach((attendanceDate) => {
-        if (!attendanceDate) {
-            return;
-        }
-
-        const date = new Date(attendanceDate);
-        const day = date.getDate();
-        if (Number.isFinite(day) && day > 0) {
-            weeklyCounts[Math.ceil(day / 7) - 1]++;
-        }
-    });
-
-    const maxCount = Math.max(...weeklyCounts, 1);
-    chart.innerHTML = weeklyCounts.map((count, index) => {
-        const height = (count / maxCount) * 85;
-        return `
-            <div class="bar-col" title="Week ${index + 1}: ${count} on time">
-                <span class="bar-value">${count}</span>
-                <div class="bar" style="height:${height}%"></div>
-            </div>
-        `;
-    }).join('');
-}
-
-async function updateMonth() {
-    const requestId = ++latestRequest;
-    const start = new Date(viewedMonth.getFullYear(), viewedMonth.getMonth(), 1);
-    const end = new Date(viewedMonth.getFullYear(), viewedMonth.getMonth() + 1, 1);
-    const label = viewedMonth.toLocaleString('default', {
-        month: 'long',
-        year: 'numeric'
-    });
-
-    monthTitle.textContent = label;
+    dayTitle.textContent = label;
     monthLabels.forEach((element) => {
         element.textContent = label;
     });
-    monthHint.style.display = isCurrentMonth(viewedMonth) ? 'block' : 'none';
-    monthHint.textContent = 'You are viewing the current month.';
-    nextMonthBtn.disabled = isCurrentMonth(viewedMonth);
+    dayHint.style.display = isCurrentDay(viewedDay) ? 'block' : 'none';
+    dayHint.textContent = 'You are viewing the current day.';
+    nextDayBtn.disabled = isCurrentDay(viewedDay);
 
     onTimeCount.textContent = '...';
     lateCount.textContent = '...';
     percentage.textContent = '...';
     totalMarked.textContent = 'Total marked: ...';
-    chart.textContent = 'Loading attendance chart...';
 
     try {
-        const daysInMonth = new Date(
-            viewedMonth.getFullYear(),
-            viewedMonth.getMonth() + 1,
-            0
-        ).getDate();
-        const [onTime, late, total, attendanceDates] = await Promise.all([
-            getAttendanceCount(start, end, 'early'),
-            getAttendanceCount(start, end, 'late'),
-            getAttendanceCount(start, end),
-            getOnTimeAttendanceDates(start, end)
-        ]);
+        const { data, error } = await supabase
+            .from('attendance')
+            .select('student_id, status, marked_date')
+            .eq('attendance_day', dateOnly)
+            .order('marked_date', { ascending: true });
 
-        if (requestId !== latestRequest) {
-            return;
+        if (error) {
+            throw error;
         }
 
-        onTimeCount.textContent = onTime;
-        lateCount.textContent = late;
+        const records = data ?? [];
+        const onTimeRecords = records.filter((record) => record.status === 'early');
+        const lateRecords = records.filter((record) => record.status === 'late');
+        const total = records.length;
+
+        onTimeCount.textContent = onTimeRecords.length;
+        lateCount.textContent = lateRecords.length;
         percentage.textContent = total > 0
-            ? `${((onTime / total) * 100).toFixed(2)}%`
+            ? `${((onTimeRecords.length / total) * 100).toFixed(2)}%`
             : '0%';
         totalMarked.textContent = `Total marked: ${total}`;
-        chart.setAttribute('aria-label', `On-time attendance per week for ${label}`);
-        drawChart(attendanceDates, daysInMonth);
-    } catch (error) {
-        console.error('Error fetching attendance for selected month:', error);
-        if (requestId !== latestRequest) {
-            return;
-        }
 
+        chart.innerHTML = `
+            <div class="bar-col" title="On time: ${onTimeRecords.length}">
+                <span class="bar-value">${onTimeRecords.length}</span>
+                <div class="bar" style="height:${total > 0 ? (onTimeRecords.length / total) * 85 : 0}%"></div>
+            </div>
+            <div class="bar-col" title="Late: ${lateRecords.length}">
+                <span class="bar-value">${lateRecords.length}</span>
+                <div class="bar" style="height:${total > 0 ? (lateRecords.length / total) * 85 : 0}%; background-color: #C40000;"></div>
+            </div>`;
+
+        await renderAttendanceLists(onTimeRecords, lateRecords);
+    } catch (error) {
+        console.error('Error fetching attendance for selected day:', error);
         onTimeCount.textContent = '—';
         lateCount.textContent = '—';
         percentage.textContent = '—';
         totalMarked.textContent = 'Total marked: —';
-        chart.textContent = 'Attendance chart unavailable.';
+        chart.textContent = 'Attendance unavailable.';
     }
 }
 
-prevMonthBtn.addEventListener('click', () => {
-    viewedMonth = new Date(viewedMonth.getFullYear(), viewedMonth.getMonth() - 1, 1);
-    updateMonth();
-});
+async function renderAttendanceLists(onTimeRecords, lateRecords) {
+    const studentIds = [...new Set([
+        ...onTimeRecords.map((record) => record.student_id),
+        ...lateRecords.map((record) => record.student_id)
+    ])];
 
-nextMonthBtn.addEventListener('click', () => {
-    if (!isCurrentMonth(viewedMonth)) {
-        viewedMonth = new Date(viewedMonth.getFullYear(), viewedMonth.getMonth() + 1, 1);
-        updateMonth();
+    let studentsById = new Map();
+    if (studentIds.length > 0) {
+        const { data, error } = await supabase
+            .from('students')
+            .select('student_id, full_name')
+            .in('student_id', studentIds);
+
+        if (error) {
+            throw error;
+        }
+        studentsById = new Map((data ?? []).map((student) => [student.student_id, student.full_name]));
     }
+
+    const renderRows = (records) => records.map((record) => {
+        const name = studentsById.get(record.student_id) || record.student_id || 'Unknown student';
+        const time = formatColomboTime(record.marked_date);
+        return `<div class="table-row" style="justify-content: space-between;display: flex;"><span>${name}</span><span>${time}</span></div>`;
+    }).join('');
+
+    onTimeList.innerHTML = renderRows(onTimeRecords) || '<div class="table-row"><span>No records</span><span>—</span></div>';
+    lateList.innerHTML = renderRows(lateRecords) || '<div class="table-row"><span>No records</span><span>—</span></div>';
+}
+
+initializeDashboard().catch((error) => {
+    console.error('Error initializing admin dashboard:', error);
 });
 
-updateMonth();
+updateDay();

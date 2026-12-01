@@ -69,9 +69,15 @@ loginForm.addEventListener('submit', async (event) => {
         } catch (signOutError) {
             console.error('Unable to sign out unauthorized account:', signOutError);
         }
-        const message = profileError
-            ? `Unable to verify admin access: ${getErrorMessage(profileError)}`
-            : 'This account is not authorized to mark attendance.';
+        let message;
+        if (profileError?.code === '42501') {
+            message = 'Unable to verify admin access: database permission denied. Apply the profiles RLS migration.';
+        } else if (profileError) {
+            message = `Unable to verify admin access: ${getErrorMessage(profileError)}`;
+        } else {
+            message = 'This account is not authorized to mark attendance.';
+        }
+        console.error('Unable to verify admin access:', profileError);
         errorElement.textContent = message;
         errorElement.hidden = false;
         return;
