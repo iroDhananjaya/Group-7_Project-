@@ -1,6 +1,6 @@
 begin;
 
-grant select (email, full_name) on table public.students to authenticated;
+grant select on table public.students to authenticated;
 
 alter table public.students enable row level security;
 

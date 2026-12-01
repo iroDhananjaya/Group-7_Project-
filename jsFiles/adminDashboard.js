@@ -1,331 +1,202 @@
+import { supabase } from './supabaseClient.js';
 
-//  Attendance data (SAMPLE DATA ONLY) 
+const userName = document.getElementById('userName');
+const monthTitle = document.getElementById('monthTitle');
+const onTimeCount = document.getElementById('onTime');
+const percentage = document.getElementById('percent');
+const lateCount = document.getElementById('late');
+const totalMarked = document.getElementById('totalMarked');
+const prevMonthBtn = document.getElementById('prevMonth');
+const nextMonthBtn = document.getElementById('nextMonth');
+const monthHint = document.getElementById('monthHint');
+const monthLabels = document.querySelectorAll('.monthText');
+const chart = document.getElementById('chart');
 
-let attendanceData = {
-    "2026-10-30": {
-        totalPrefects: 20,
-        records: [
-            { name: "Dhananjaya", time: "07:00" },
-            { name: "Student 1", time: "07:01" },
-            { name: "Student 2", time: "07:02" },
-            { name: "Student 3", time: "07:03" },
-            { name: "Student 4", time: "07:04" },
-            { name: "Student 5", time: "07:05" },
-            { name: "Student 6", time: "07:06" },
-            { name: "Student 7", time: "07:07" },
-            { name: "Student 8", time: "07:08" },
-            { name: "Student 9", time: "07:09" },
-            { name: "Student 10", time: "07:10" },
-            { name: "Student 11", time: "07:11" },
-            { name: "Student 12", time: "07:12" },
-            { name: "Student 13", time: "07:14" },
-            { name: "Student 14", time: "07:16" },
-            { name: "Student 15", time: "07:19" },
-            { name: "Irosha", time: "07:21" },
-            { name: "Student 16", time: "07:25" }
-        ]
-    }
-};
+const currentMonth = new Date();
+currentMonth.setDate(1);
+currentMonth.setHours(0, 0, 0, 0);
 
-const CUTOFF = "07:20";
+let viewedMonth = new Date(currentMonth);
+let latestRequest = 0;
 
-// Initially selected date
-let viewing = new Date(2026, 9, 30);
-
-
-//  Helper functions 
-
-// Convert date into YYYY-MM-DD format
-function dayKey(date) {
-    let month = date.getMonth() + 1;
-    let day = date.getDate();
-
-    if (month < 10) {
-        month = "0" + month;
+async function displayUserName(element) {
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError) {
+        throw authError;
     }
 
-    if (day < 10) {
-        day = "0" + day;
+    if (!user) {
+        return;
     }
 
-    return date.getFullYear() + "-" + month + "-" + day;
+    const fallbackName = user.user_metadata?.full_name
+        || user.user_metadata?.name
+        || user.email
+        || 'Student';
+    element.textContent = fallbackName;
+
+    if (!user.email) {
+        return;
+    }
+
+    const { data: student, error } = await supabase
+        .from('students')
+        .select('full_name')
+        .eq('email', user.email)
+        .maybeSingle();
+
+    if (error) {
+        throw error;
+    }
+
+    if (student?.full_name) {
+        element.textContent = student.full_name;
+    }
 }
 
+displayUserName(userName).catch((error) => {
+    console.error('Error loading student name:', error);
+});
 
-// Check whether two dates are the same
-function sameDay(a, b) {
-    return dayKey(a) === dayKey(b);
+function isCurrentMonth(date) {
+    return date.getFullYear() === currentMonth.getFullYear() &&
+        date.getMonth() === currentMonth.getMonth();
 }
 
+async function getAttendanceCount(start, end, status) {
+    let query = supabase
+        .from('attendance')
+        .select('student_id', { count: 'exact', head: true })
+        .gte('marked_date', start.toISOString())
+        .lt('marked_date', end.toISOString());
 
-// Display 1 as 1st, 2 as 2nd, 3 as 3rd, 30 as 30th
-function withSuffix(n) {
-    if (n >= 11 && n <= 13) {
-        return n + "th";
+    if (status) {
+        query = query.eq('status', status);
     }
 
-    if (n % 10 === 1) {
-        return n + "st";
+    const { count, error } = await query;
+    if (error) {
+        throw error;
     }
 
-    if (n % 10 === 2) {
-        return n + "nd";
-    }
-
-    if (n % 10 === 3) {
-        return n + "rd";
-    }
-
-    return n + "th";
+    return count ?? 0;
 }
 
+async function getOnTimeAttendanceDates(start, end) {
+    const { data, error } = await supabase
+        .from('attendance')
+        .select('marked_date')
+        .eq('status', 'early')
+        .gte('marked_date', start.toISOString())
+        .lt('marked_date', end.toISOString());
 
-// Convert "07:05" into "7.05 a.m"
-function showTime(time) {
-    let hour = Number(time.split(":")[0]);
-    let minute = time.split(":")[1];
-
-    let ampm = hour < 12 ? "a.m" : "p.m";
-
-    if (hour === 0) {
-        hour = 12;
-    } else if (hour > 12) {
-        hour = hour - 12;
+    if (error) {
+        throw error;
     }
 
-    return hour + "." + minute + " " + ampm;
+    return data.map((record) => record.marked_date);
 }
 
+function drawChart(attendanceDates, daysInMonth) {
+    const weekCount = Math.ceil(daysInMonth / 7);
+    const weeklyCounts = Array(weekCount).fill(0);
 
-// Create an attendance row
-function addRow(container, name, time) {
-    let row = document.createElement("div");
-    row.className = "row";
-
-    let nameSpan = document.createElement("span");
-    nameSpan.textContent = name;
-
-    let timeSpan = document.createElement("span");
-    timeSpan.textContent = showTime(time);
-
-    row.appendChild(nameSpan);
-    row.appendChild(timeSpan);
-
-    container.appendChild(row);
-}
-
-
-//  Display the selected day 
-
-function render() {
-
-    // Get attendance data for the selected date
-    let day = attendanceData[dayKey(viewing)];
-
-    // If there are no records for that date
-    if (!day) {
-        day = {
-            totalPrefects: 0,
-            records: []
-        };
-    }
-
-    // Separate on-time and late records
-    let onTimeRecords = [];
-    let lateRecords = [];
-
-    for (let i = 0; i < day.records.length; i++) {
-
-        if (day.records[i].time < CUTOFF) {
-            onTimeRecords.push(day.records[i]);
-        } else {
-            lateRecords.push(day.records[i]);
+    attendanceDates.forEach((attendanceDate) => {
+        if (!attendanceDate) {
+            return;
         }
-    }
 
-    // Calculate attendance percentage
-    let percent = 0;
-
-    if (day.totalPrefects > 0) {
-        percent = Math.round(
-            (onTimeRecords.length / day.totalPrefects) * 100
-        );
-    }
-
-    // Format selected date
-    let monthLabel = viewing.toLocaleString("en-US", {
-        month: "long",
-        year: "numeric"
+        const date = new Date(attendanceDate);
+        const day = date.getDate();
+        if (Number.isFinite(day) && day > 0) {
+            weeklyCounts[Math.ceil(day / 7) - 1]++;
+        }
     });
 
-    let dayLabel = withSuffix(viewing.getDate()) + " " + monthLabel;
-
-
-    // Update dashboard information
-    document.getElementById("dayTitle").textContent = dayLabel;
-
-    document.getElementById("dayHint").textContent = "";
-
-    document.getElementById("onTime").textContent = onTimeRecords.length;
-
-    document.getElementById("late").textContent = lateRecords.length;
-
-    document.getElementById("percent").textContent = percent + "%";
-
-    document.getElementById("totalMarked").textContent =
-        "Total marked: " + day.records.length;
-
-
-    // Update month labels
-    let monthElements = document.querySelectorAll(".monthText");
-
-    for (let i = 0; i < monthElements.length; i++) {
-        monthElements[i].textContent = monthLabel;
-    }
-
-
-    // Draw the attendance chart
-    drawChart(
-        onTimeRecords.length,
-        lateRecords.length,
-        day.totalPrefects
-    );
-
-
-    // Display attendance lists
-    let onTimeList = document.getElementById("onTimeList");
-    let lateList = document.getElementById("lateList");
-
-    // Clear previous records
-    onTimeList.innerHTML = "";
-    lateList.innerHTML = "";
-
-
-    // Display on-time students
-    for (let i = 0; i < onTimeRecords.length; i++) {
-        addRow(
-            onTimeList,
-            onTimeRecords[i].name,
-            onTimeRecords[i].time
-        );
-    }
-
-
-    // Display late students
-    for (let i = 0; i < lateRecords.length; i++) {
-        addRow(
-            lateList,
-            lateRecords[i].name,
-            lateRecords[i].time
-        );
-    }
+    const maxCount = Math.max(...weeklyCounts, 1);
+    chart.innerHTML = weeklyCounts.map((count, index) => {
+        const height = (count / maxCount) * 85;
+        return `
+            <div class="bar-col" title="Week ${index + 1}: ${count} on time">
+                <span class="bar-value">${count}</span>
+                <div class="bar" style="height:${height}%"></div>
+            </div>
+        `;
+    }).join('');
 }
 
-
-//  Draw two attendance bars 
-
-function drawChart(onTime, late, total) {
-
-    let max = Math.max(20, total);
-
-    let onTimeHeight = (onTime / max) * 85;
-    let lateHeight = (late / max) * 85;
-
-    document.getElementById("chart").innerHTML = `
-
-        <div class="bar-col" title="On time: ${onTime}">
-
-            <span class="bar-value">${onTime}</span>
-
-            <div class="bar" style="height:${onTimeHeight}%"></div>
-
-            <span class="bar-label">On time</span>
-
-        </div>
-
-
-        <div class="bar-col" title="Late: ${late}">
-
-            <span class="bar-value red">${late}</span>
-
-            <div class="bar red" style="height:${lateHeight}%"></div>
-
-            <span class="bar-label">Late</span>
-
-        </div>
-
-    `;
-}
-
-
-//  Download attendance as CSV 
-
-function downloadSheet() {
-
-    let day = attendanceData[dayKey(viewing)];
-
-    let records = day ? day.records : [];
-
-    let csv = "Student,Time,Status\n";
-
-    for (let i = 0; i < records.length; i++) {
-
-        let status = records[i].time < CUTOFF
-            ? "On time"
-            : "Late";
-
-        csv += records[i].name + ","
-            + showTime(records[i].time) + ","
-            + status + "\n";
-    }
-
-    // Create CSV file
-    let blob = new Blob([csv], {
-        type: "text/csv"
+async function updateMonth() {
+    const requestId = ++latestRequest;
+    const start = new Date(viewedMonth.getFullYear(), viewedMonth.getMonth(), 1);
+    const end = new Date(viewedMonth.getFullYear(), viewedMonth.getMonth() + 1, 1);
+    const label = viewedMonth.toLocaleString('default', {
+        month: 'long',
+        year: 'numeric'
     });
 
-    let link = document.createElement("a");
+    monthTitle.textContent = label;
+    monthLabels.forEach((element) => {
+        element.textContent = label;
+    });
+    monthHint.style.display = isCurrentMonth(viewedMonth) ? 'block' : 'none';
+    monthHint.textContent = 'You are viewing the current month.';
+    nextMonthBtn.disabled = isCurrentMonth(viewedMonth);
 
-    link.href = URL.createObjectURL(blob);
+    onTimeCount.textContent = '...';
+    lateCount.textContent = '...';
+    percentage.textContent = '...';
+    totalMarked.textContent = 'Total marked: ...';
+    chart.textContent = 'Loading attendance chart...';
 
-    link.download = "attendance-" + dayKey(viewing) + ".csv";
+    try {
+        const daysInMonth = new Date(
+            viewedMonth.getFullYear(),
+            viewedMonth.getMonth() + 1,
+            0
+        ).getDate();
+        const [onTime, late, total, attendanceDates] = await Promise.all([
+            getAttendanceCount(start, end, 'early'),
+            getAttendanceCount(start, end, 'late'),
+            getAttendanceCount(start, end),
+            getOnTimeAttendanceDates(start, end)
+        ]);
 
-    link.click();
+        if (requestId !== latestRequest) {
+            return;
+        }
 
-    URL.revokeObjectURL(link.href);
+        onTimeCount.textContent = onTime;
+        lateCount.textContent = late;
+        percentage.textContent = total > 0
+            ? `${((onTime / total) * 100).toFixed(2)}%`
+            : '0%';
+        totalMarked.textContent = `Total marked: ${total}`;
+        chart.setAttribute('aria-label', `On-time attendance per week for ${label}`);
+        drawChart(attendanceDates, daysInMonth);
+    } catch (error) {
+        console.error('Error fetching attendance for selected month:', error);
+        if (requestId !== latestRequest) {
+            return;
+        }
+
+        onTimeCount.textContent = '—';
+        lateCount.textContent = '—';
+        percentage.textContent = '—';
+        totalMarked.textContent = 'Total marked: —';
+        chart.textContent = 'Attendance chart unavailable.';
+    }
 }
 
-
-//  Change selected date 
-
-function changeDay(step) {
-
-    viewing = new Date(
-        viewing.getFullYear(),
-        viewing.getMonth(),
-        viewing.getDate() + step
-    );
-
-    render();
-}
-
-
-
-// Previous day button
-document.getElementById("prevDay").addEventListener("click", function() {
-    changeDay(-1);
+prevMonthBtn.addEventListener('click', () => {
+    viewedMonth = new Date(viewedMonth.getFullYear(), viewedMonth.getMonth() - 1, 1);
+    updateMonth();
 });
 
-
-// Next day button
-document.getElementById("nextDay").addEventListener("click", function() {
-    changeDay(1);
+nextMonthBtn.addEventListener('click', () => {
+    if (!isCurrentMonth(viewedMonth)) {
+        viewedMonth = new Date(viewedMonth.getFullYear(), viewedMonth.getMonth() + 1, 1);
+        updateMonth();
+    }
 });
 
-
-// Download button
-document.getElementById("downloadBtn").addEventListener("click", downloadSheet);
-
-
-
-render();
+updateMonth();

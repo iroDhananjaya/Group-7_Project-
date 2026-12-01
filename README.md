@@ -10,20 +10,27 @@ The scanner and attendance dashboard use the Supabase project configured in
    project's SQL Editor. It allows authenticated users to read only their own
    profile `id` and `role`, which the admin login and scanner use for access
    checks.
-2. Apply `supabase/migrations/202611260001_attendance_once_per_day.sql`. It adds
+2. Apply `supabase/migrations/202611290001_students_read_own_profile.sql`. It
+   enables row-level security and allows students to read their own profile.
+3. Apply `supabase/migrations/202612010001_students_read_own_student_id.sql`.
+   It allows the dashboard to read the student's ID, subject to that own-profile
+   row-level policy.
+4. Apply `supabase/migrations/202612010002_attendance_read_own_student.sql`.
+   It allows authenticated students to read only their own attendance rows.
+5. Apply `supabase/migrations/202611260001_attendance_once_per_day.sql`. It adds
    a Colombo-local attendance day and prevents more than one attendance row per
    student per day. If existing rows contain duplicates or missing `marked_date`
    values, resolve those rows before applying the migration.
-3. Deploy `supabase/functions/mark-attendance` to the same project with the
+6. Deploy `supabase/functions/mark-attendance` to the same project with the
    Supabase CLI (`supabase init` if this workspace has not been initialized,
    then `supabase link --project-ref <project-ref>` and
    `supabase functions deploy mark-attendance`). The function uses the
    project's service-role key only on the server; do not add that key to the
    website.
-4. In `public.profiles`, ensure each admin has a row whose `id` matches that
+7. In `public.profiles`, ensure each admin has a row whose `id` matches that
    user's Supabase Auth UUID and whose `role` is `admin`. Do not allow users to
    change their own `role`.
-5. Serve the site over localhost or HTTPS so the browser can access the camera.
+8. Serve the site over localhost or HTTPS so the browser can access the camera.
 
 Scans before 7:00 AM Asia/Colombo are recorded as `early`; scans at or after
 7:00 AM are recorded as `late`. Attendance is limited to one record per student
