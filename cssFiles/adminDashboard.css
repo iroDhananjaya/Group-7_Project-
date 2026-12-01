@@ -1,0 +1,135 @@
+/* Admin dashboard extras. Load AFTER studentDashboard.css (it provides the shared styles). */
+
+.kicker.red {
+    color: #FF4D6D;
+}
+
+/* ----- Nav bar ----- */
+.nav {
+    gap: 18px;
+    font-size: 12px;
+}
+.nav-item img {
+    height: 16px;
+    width: auto;
+}
+.nav-item,
+.nav a.nav-home {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    
+}
+.nav img {
+    height: 16px;
+    width: auto;
+    display: block;
+}
+.nav a.nav-home {
+    background-color: #C40000;
+}
+
+/* --- Day selector ---- */
+.day-label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex: 1;
+}
+.day-label strong {
+    font-size: 22px;
+}
+.day-label span {
+    font-size: 12px;
+    color: #6B7280;
+}
+.download-btn {
+    background-color: #C40000;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.download-btn:hover {
+    background-color: #9B0000;
+}
+
+/* --- Two-bar chart ---- */
+.chart .bar-col {
+    flex: 0 0 30%;
+}
+.bar.red {
+    background-color: #C40000;
+}
+.bar-value.red {
+    color: #C40000;
+}
+.bar-label {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #6B7280;
+}
+
+/* --- Students attendance table ----- */
+.table-card {
+    margin-top: 16px;
+    margin-bottom: 16px;
+}
+.table-title {
+    margin: 0;
+    text-align: center;
+    font-size: 22px;
+}
+.table-sub {
+    margin: 2px 0 16px 0;
+    text-align: center;
+    font-size: 11px;
+    color: #6B7280;
+}
+.table-head {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 14px;
+    font-size: 10px;
+    color: #6B7280;
+    border-bottom: 1px solid #E5E7EB;
+}
+.band {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+}
+.band.green {
+    background-color: #0A9A3C;
+}
+.band.red {
+    background-color: #C40000;
+}
+.row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 14px;
+    font-size: 12px;
+    border-bottom: 1px solid #F3F4F6;
+}
+.row span:first-child {
+    font-weight: bold;
+}
+
+@media (max-width: 640px) {
+    .day-label {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
