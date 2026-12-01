@@ -1,11 +1,7 @@
-import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
-
-const supabaseUrl = 'https://zsohsrhafzxmuvmskjur.supabase.co';
-const supabaseKey = 'sb_publishable_kbbXpLuqRtGWZpQGeuWTMw_WLz8kejC';
-
-const supabase = createClient(supabaseUrl, supabaseKey);
+import { supabase } from './supabaseClient.js';
 
 const signOutButton = document.getElementById('signOut');
+const switchRolesButton = document.getElementById('switchRoles');
 
 signOutButton.addEventListener('click', async () => {
     const { error } = await supabase.auth.signOut();
@@ -19,6 +15,11 @@ signOutButton.addEventListener('click', async () => {
         window.alert('Signed out successfully!');
         alert('Signed out successfully!');
         // Redirect to the login page or perform other actions after successful sign-out
-        window.location.href = '/Group-7_Project-/htmlFiles/login.html';
+        window.location.href = '/Group-7_Project-/index.html'; // Redirect to student login page
     }
+});
+
+switchRolesButton.addEventListener('click', () => {
+    // Redirect to the login page or perform other actions for switching roles
+    window.location.href = '/Group-7_Project-/index.html'; // Redirect to login page
 });

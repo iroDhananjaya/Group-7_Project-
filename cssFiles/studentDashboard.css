@@ -21,7 +21,9 @@ body {
     border-radius: 0 0 20px 20px;
 }
 .brand {
-    height: 44px;
+    height: 90px;
+    margin:0px;
+    border-radius: 50px;
 }
 .nav {
     display: flex;
@@ -29,6 +31,12 @@ body {
     gap: 24px;
     font-size: 14px;
     font-weight: bold;
+}
+.hRibbonIcons {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    vertical-align: middle;
 }
 .nav a,
 .nav-item {

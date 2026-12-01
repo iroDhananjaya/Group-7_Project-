@@ -1,9 +1,4 @@
-import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
-
-const supabaseUrl = 'https://zsohsrhafzxmuvmskjur.supabase.co';
-const supabaseKey = 'sb_publishable_kbbXpLuqRtGWZpQGeuWTMw_WLz8kejC';
-
-const supabase = createClient(supabaseUrl, supabaseKey);
+import { supabase } from './supabaseClient.js';
 
 const StudentemailInput = document.getElementById('Studentemail');
 const StudentpasswordInput = document.getElementById('Studentpassword');

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | Prefects 2026</title>
+
+  <link rel="stylesheet" href="../cssFiles/studentDashboard.css">
+  <link rel="stylesheet" href="../cssFiles/adminDashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <img class="brand" src="../pictures/logo.jpg" alt="Prefects 2026">
+    <nav class="nav">
+      <a class="nav-home" href="adminDashboard.html"><img src="../pictures/home.png" alt="">Home</a>
+      <a class="nav-item" href="QRScanner.html"><img src="../pictures/scan.png" alt="">Scan</a>
+      <a class="nav-item" href="NewPrefect.html"><img src="../pictures/userplus.png" alt="">New Prefect</a>
+      <a class="nav-item" href="registeredPrefects.html"><img src="../pictures/UserRounded.png" alt="">Registered Prefects</a>
+      <a class="nav-item" href="#"><img src="../pictures/adminshield.png" alt="">Admin Settings</a>
+      <a class="nav-item" href="login.html"><img src="../pictures/switchIcon.png" alt="">Switch Roles</a>
+      <a class="nav-item" href="login.html" id="signOut"><img src="../pictures/signOutIcon.png" alt="">Sign Out</a>
+    </nav>
+  </header>
+  
+  <main class="page">
+    <p class="kicker red">Attendance Report</p>
+    <h1>Daily Summary</h1>
+
+    <section class="month-bar" aria-label="Choose day">
+      <button class="arrow" id="prevDay" aria-label="Previous day">&#9664;</button>
+      <div class="day-label">
+        <strong id="dayTitle">30th October 2026</strong>
+        <button class="download-btn" id="downloadBtn">Download Attendance sheet</button>
+        <span id="dayHint">Current Day</span>
+      </div>
+      <button class="arrow" id="nextDay" aria-label="Next day">&#9654;</button>
+    </section>
+
+    <section class="stats"> 
+      <div class="card stat">
+        <h2>On time</h2>
+        <p class="big green" id="onTime">0</p>
+      </div>
+      <div class="card stat">
+        <h2>Percentage</h2>
+        <p class="big green" id="percent">0%</p>
+      </div>
+      <div class="card stat">
+        <h2>Late</h2>
+        <p class="big red" id="late">0</p>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="chart-head"> 
+        <div>
+          <p class="kicker dark">Attendance</p>
+          <h2 class="chart-title">Attendance today</h2>
+        </div>
+        <span class="pill" id="totalMarked">Total marked: 0</span>
+      </div>
+      <div class="chart" id="chart" role="img" aria-label="On time and late counts for the day"></div>
+      <p class="axis-title">Attendance status</p>
+    </section>
+
+    <section class="card table-card">
+      <h2 class="table-title">Students Attendance</h2>
+      <p class="table-sub">Attendance list</p>
+      <div class="table-head"><span>STUDENT</span><span>TIME</span></div>
+
+      <div class="band green"><span>Attendance On Time</span><span>Before 7.20 a.m</span></div>
+      <div id="onTimeList"></div>
+
+      <div class="band red"><span>Late Attendance</span><span>After 7.20 a.m</span></div>
+      <div id="lateList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">&copy; 2026, Group 07. All Rights Reserved.</footer>
+  <script type="module" src="../jsFiles/adminDashboard.js"></script>
+  
+  
+</body>
+</html>

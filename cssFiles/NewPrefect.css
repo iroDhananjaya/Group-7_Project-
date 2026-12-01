@@ -1,0 +1,83 @@
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    background: linear-gradient(to right, #000097, #5600C7, #07045A);
+    color:white;
+    min-height:100vh;
+    font-family:arial, sans-serif;
+}
+
+.page-container{
+    width:90%;
+    max-width:480px;
+    margin:50px auto 0;
+}
+
+h1 {
+    font-size:40px;
+} 
+
+.Register{
+    color:coral;
+    font-size:12px;
+    font-weight:bold;
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+
+.page-intro p{
+    font-size:16px;
+    line-height:1.6;
+    color:#d5d5ed;
+}
+
+.page-intro {
+    margin-bottom: 24px;
+}
+
+.page-footer{
+    text-align:center;
+    font-size:12px;
+    color:#d5d5ed;
+    margin-top:24px;
+}
+
+.form-card {
+    background-color:#f5f5ff;
+    color:#171717;
+    padding: 28px;
+    border-radius: 24px;
+}
+
+.form-card label {
+    display:block;
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+.form-card input{
+    width:100%;
+    padding:14px;
+    font-size:14px;
+    border-radius:12px;
+    margin-bottom:22px;
+    background-color:transparent;
+    border:1px solid #bfc2d4;
+}
+
+.form-card button {
+    width:100%;
+    padding:16px;
+    background-color:#c43e20;
+    color:white;
+    border:none;
+    border-radius:24px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+}

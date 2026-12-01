@@ -17,8 +17,16 @@ body {
     font-weight: bold;
     font-family: 'Inter', sans-serif;
     text-align: left;
-    margin:2% 2% 2% 0%;
+    margin:2% 5% 2% 0%;
 
+}
+.hRibbonIcons {
+    width: 15px;
+    height: 15px;
+    margin-right: 0;
+}
+#userName {
+    margin-left: 0px;
 }
 .loginInput {
     width: 95%;
