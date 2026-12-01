@@ -4,21 +4,25 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>New Prefect</title>
-        <link rel="stylesheet" href="/Group-7_Project-/cssFiles/NewPrefect.css">
-        <link rel="stylesheet" href="/Group-7_Project-/cssFiles/studentDashboard.css">
+        <link rel="stylesheet" href="../cssFiles/studentDashboard.css">
+        <link rel="stylesheet" href="../cssFiles/adminDashboard.css">
+        <link rel="stylesheet" href="../cssFiles/NewPrefect.css">
     </head>
 
     <body>
 
     <header class="topbar">
-    <img class="brand" src="/Group-7_Project-/pictures/brandMark.png" alt="Prefects 2026">
-        <nav class="nav">
-      <a class="nav-home" href="/Group-7_Project-/htmlFiles/studentDashboard.html">Home</a>
-      <span class="nav-item" id="userName"><img src="/Group-7_Project-/pictures/user.png" alt="User Icon" class="HRibbonIcons"> Student</span>
-      <div class="nav-item" id="switchRoles"><img src="/Group-7_Project-/pictures/refresh-cw.png" alt="User Icon" class="HRibbonIcons">Switch Roles</div>
-      <div class="nav-item" id="signOut"><img src="/Group-7_Project-/pictures/log-out.png" alt="User Icon" class="HRibbonIcons">Sign Out</div>
-        </nav>
-    </header>
+    <img class="brand" src="../pictures/logo.jpg" alt="Prefects 2026">
+    <nav class="nav">
+      <a class="nav-item" href="adminDashboard.html"><img src="../pictures/home.png" alt="">Home</a>
+      <a class="nav-item" href="QRScanner.html"><img src="../pictures/scan.png" alt="">Scan</a>
+      <a class="nav-home" href="NewPrefect.html"><img src="../pictures/userplus.png" alt="">New Prefect</a>
+      <a class="nav-item" href="registeredPrefects.html"><img src="../pictures/UserRounded.png" alt="">Registered Prefects</a>
+      <a class="nav-item" href="#"><img src="../pictures/adminshield.png" alt="">Admin Settings</a>
+      <a class="nav-item" href="login.html"><img src="../pictures/switchIcon.png" alt="">Switch Roles</a>
+      <a class="nav-item" href="login.html" id="signOut"><img src="../pictures/signOutIcon.png" alt="">Sign Out</a>
+    </nav>
+  </header>
 
         <main class="page-container">
             <div class="page-intro">
@@ -46,6 +50,6 @@
         <footer class="page-footer">
             <p>&copy; 2026 Group 07.All Rights Reserved.</p>
         </footer>
-
+        <script type="module" src="../jsFiles/signout.js"></script>
     </body>
 </html>

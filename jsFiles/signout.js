@@ -1,6 +1,7 @@
 import { supabase } from './supabaseClient.js';
 
 const signOutButton = document.getElementById('signOut');
+const switchRolesButton = document.getElementById('switchRoles');
 
 signOutButton.addEventListener('click', async () => {
     const { error } = await supabase.auth.signOut();
@@ -16,4 +17,9 @@ signOutButton.addEventListener('click', async () => {
         // Redirect to the login page or perform other actions after successful sign-out
         window.location.href = '/Group-7_Project-/index.html'; // Redirect to student login page
     }
+});
+
+switchRolesButton.addEventListener('click', () => {
+    // Redirect to the login page or perform other actions for switching roles
+    window.location.href = '/Group-7_Project-/index.html'; // Redirect to login page
 });

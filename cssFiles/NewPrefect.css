@@ -5,12 +5,7 @@
 }
 
 body {
-    background: radial-gradient(
-        ellipse at center,
-        #3030ff 0%,       
-        #1716a1 50%,    
-        #111344 100%
-    );
+    background: linear-gradient(to right, #000097, #5600C7, #07045A);
     color:white;
     min-height:100vh;
     font-family:arial, sans-serif;

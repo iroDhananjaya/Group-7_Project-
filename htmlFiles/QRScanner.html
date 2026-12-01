@@ -5,21 +5,38 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>QR Scanner</title>
+        <link rel="stylesheet" href="../cssFiles/studentDashboard.css">
+        <link rel="stylesheet" href="../cssFiles/adminDashboard.css">
         <link rel="stylesheet" href="../cssFiles/QRScanner.css">
     </head>
     <body>
-        <h2>Attendance Scanner</h2>
-        <h1>Scan a Prefect QR</h1>
-        <p>Place the QR code within the scan area to scan it.</p>
+        <header class="topbar">
+            <img class="brand" src="../pictures/logo.jpg" alt="Prefects 2026">
+            <nav class="nav">
+            <a class="nav-item" href="adminDashboard.html"><img src="../pictures/home.png" alt="">Home</a>
+            <a class="nav-home" href="QRScanner.html"><img src="../pictures/scan.png" alt="" id="scanBtn">Scan</a>
+            <a class="nav-item" href="NewPrefect.html"><img src="../pictures/userplus.png" alt="" id="newPrefectBtn">New Prefect</a>
+            <a class="nav-item" href="registeredPrefects.html"><img src="../pictures/UserRounded.png" alt="" id="registeredPrefectsBtn">Registered Prefects</a>
+            <a class="nav-item" href="#"><img src="../pictures/adminshield.png" alt="" id="adminSettingsBtn">Admin Settings </a>
+            <a class="nav-item" href="login.html"><img src="../pictures/switchIcon.png" alt="" id="switchRolesBtn">Switch Roles</a>
+            <a class="nav-item" href="login.html" id="signOut"><img src="../pictures/signOutIcon.png" alt="" id="signOutBtn">Sign Out</a>
+            </nav>
+        </header>
+        <div id="bodyContent">
+            <h2>Attendance Scanner</h2>
+            <h1>Scan a Prefect QR</h1>
+            <p>Place the QR code within the scan area to scan it.</p>
 
-        <div id="scanNotice"><img src="../pictures/qr.png" alt="QR Code" id="qrcode"><div id="qrText">Hold the Prefect’s QR inside the frame</div></div>
+            <div id="scanNotice"><img src="../pictures/qr.png" alt="QR Code" id="qrcode"><div id="qrText">Hold the Prefect’s QR inside the frame</div></div>
 
-        <div id="reader"></div>
-        <div id="qrScanBtns">
-            <button id="startBtn">Start Scan</button>
-            <button id="stopBtn">Stop Scan</button>
+            <div id="reader"></div>
+            <div id="qrScanBtns">
+                <button id="startBtn">Start Scan</button>
+                <button id="stopBtn">Stop Scan</button>
+            </div>
+            <p id="result">Scan QR Code...</p>
         </div>
-        <p id="result">Scan QR Code...</p>
+        
   
         <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
         <script type="module" src="../jsFiles/QRScanner.js"></script>

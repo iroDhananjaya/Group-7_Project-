@@ -9,10 +9,19 @@ body {
     font-family: 'Kumbh Sans', Arial, sans-serif;
     background: linear-gradient(to right, #000097, #5600C7, #07045A);
     color: white;
+    
+}
+#bodyContent{
     padding: 5% 30% ;
 }
 h2{
     color:#FF4444;
+}
+.hRibbonIcons {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    vertical-align: middle;
 }
 p{
     color: hsl(0, 0%, 80%);
@@ -66,8 +75,7 @@ h1{
 }
 
 @media screen and (max-width: 768px) {
-    body {
+    #bodyContent {
         padding: 5% 10%;
     }
-    
 }
