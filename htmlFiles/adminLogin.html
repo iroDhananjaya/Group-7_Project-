@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Admin Login</title>
+        <link rel="stylesheet" href="/Group-7_Project-/cssFiles/login.css">
+        <link rel="stylesheet" href="/Group-7_Project-/cssFiles/stuAndAdminLogin.css">
+    </head>
+    <body>
+        <div id="headRibbon">
+            <div id="logo">
+                <img src="/Group-7_Project-/pictures/brandMark.png" alt="Logo" >
+                <p>Group 07 Portal<br /><span>Secure Management System</span></p>
+            </div>
+            <div id="ribbonText">
+                <div id="Htext1">Secure access</div>
+                <div id="Htext2">2026</div>
+            </div>
+        </div>
+        <div id="loginContainer">
+            <h1>Admin Login</h1>
+            <h5>Enter Username and Password to get access to the system</h5>
+            <div id="loginForm">
+                <form id="adminLoginForm">
+                    <div class="inputField">
+                        <div class="inputLabel"><label for="Adminusername">Email</label></div>
+                        <input type="email" id="Adminusername" name="email" placeholder="Enter your Admin email" class="loginInput" required>
+                    </div>
+                    <div class="inputField">
+                        <div class="inputLabel"><label for="Adminpassword">Password</label></div>
+                        <input type="password" id="Adminpassword" name="password" placeholder="Enter your Admin password" class="loginInput" required>
+                    </div>
+                    <button type="submit">Login</button>
+                    <p id="loginError" role="alert" hidden></p>
+                </form>
+            </div>
+        </div>
+        <div id="footer">
+            <p>&copy; 2026 Group 07. All rights reserved.</p>
+        </div>
+        <script type="module" src="/Group-7_Project-/jsFiles/adminLogin.js"></script>
+    </body>
+</html>

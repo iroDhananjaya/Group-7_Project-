@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght,YOPQ@100..900,40..300&display=swap');
+
+/* ----- Common Body ----*/
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Kumbh Sans', Arial, sans-serif;
+    background: linear-gradient(to right, #000097, #5600C7, #07045A);
+    color: white;
+    padding: 5% 30% ;
+}
+h2{
+    color:#FF4444;
+}
+p{
+    color: hsl(0, 0%, 80%);
+}
+h1{
+    font-size: 3rem;
+    margin: 0;
+}
+#scanNotice{
+    background-color: white;
+    border-radius: 12px;
+    padding: 10px;
+    color: black;
+    display: flex;
+    flex-direction: row;
+}
+#scanNotice div{
+    color: black;
+    margin-top:auto;
+    margin-bottom:auto;
+    margin-left: 10px;
+}
+#reader {
+  width: 100%;
+  max-width: 600px;
+  height: clamp(50px , 50vh, 400px);
+  background-color: #fff;
+  margin-top: 5%;
+  border: 2px solid #000;
+  border-radius: 12px;
+  overflow: hidden;
+}
+#result , #qrScanBtns {
+  text-align: center;
+  align-content: center;
+  font-weight: bold;
+  margin-top: 10px;
+  background-color: #fff;
+  color: black;
+  border-radius: 12px;
+  min-height: 50px;
+}
+#startBtn, #stopBtn {
+  background-color: #FF4444;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 768px) {
+    body {
+        padding: 5% 10%;
+    }
+    
+}

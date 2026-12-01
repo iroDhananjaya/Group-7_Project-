@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>QR Scanner</title>
+        <link rel="stylesheet" href="../cssFiles/QRScanner.css">
+    </head>
+    <body>
+        <h2>Attendance Scanner</h2>
+        <h1>Scan a Prefect QR</h1>
+        <p>Place the QR code within the scan area to scan it.</p>
+
+        <div id="scanNotice"><img src="../pictures/qr.png" alt="QR Code" id="qrcode"><div id="qrText">Hold the Prefect’s QR inside the frame</div></div>
+
+        <div id="reader"></div>
+        <div id="qrScanBtns">
+            <button id="startBtn">Start Scan</button>
+            <button id="stopBtn">Stop Scan</button>
+        </div>
+        <p id="result">Scan QR Code...</p>
+  
+        <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+        <script type="module" src="../jsFiles/QRScanner.js"></script>
+    </body>
+</html>
