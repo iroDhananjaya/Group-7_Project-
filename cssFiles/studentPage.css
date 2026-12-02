@@ -1,0 +1,440 @@
+@import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;600;700;800&display=swap');
+
+/* ---------- Base & Topbar ---------- */
+body.studentPage {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Kumbh Sans', Arial, sans-serif;
+    background: #F8FAFC;
+    color: #0F172A;
+}
+
+.studentPage .topbar {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    background-color: #FFFFFF;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.studentPage .brand {
+    height: 68px;
+    width: auto;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.studentPage .nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.studentPage .nav a,
+.studentPage .nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #1E293B;
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.studentPage .nav-item img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+}
+
+.studentPage .nav a.nav-home {
+    background-color: #2D2A82;
+    color: #FFFFFF;
+    padding: 8px 18px;
+    border-radius: 10px;
+}
+
+.studentPage .nav a.nav-home:hover {
+    background-color: #1E1B58;
+    color: #FFFFFF;
+}
+
+.studentPage .nav a:not(.nav-home):hover,
+.studentPage .nav-item:hover {
+    color: #2D2A82;
+    cursor: pointer;
+}
+
+.wrap {
+    width: 100%;
+    max-width: 1100px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ---------- Hero Banner ---------- */
+.hero {
+    margin-top: -20px;
+    padding: 68px 0 112px 0;
+    background: linear-gradient(120deg, #2D2A82 0%, #261F66 55%, #3F1F4A 100%);
+    color: #FFFFFF;
+}
+
+.hero-inner {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.hero-kicker {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #C7D2FE;
+}
+
+.hero h1 {
+    margin: 6px 0 0 0;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.month-picker {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 260px;
+    padding: 10px 16px;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    color: #0F172A;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
+}
+
+.month-picker strong {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.month-picker button {
+    background: #F1F5F9;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 20px;
+    line-height: 1;
+    color: #334155;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.month-picker button:hover:not(:disabled) {
+    background: #EEF2FF;
+    color: #2D2A82;
+}
+
+.month-picker button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* ---------- Summary Cards ---------- */
+.content {
+    flex: 1;
+    margin-top: -76px;
+    position: relative;
+    z-index: 2;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.summary-card,
+.panel {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 22px;
+    box-shadow: 0 8px 24px rgba(30, 27, 88, 0.06);
+}
+
+.summary-card {
+    padding: 28px 20px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(30, 27, 88, 0.1);
+}
+
+.icon-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 14px auto;
+    border-radius: 14px;
+}
+
+.icon-tile img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.green-tile { background-color: #E8F8F0; }
+.indigo-tile { background-color: #EEF0FF; }
+.red-tile { background-color: #FDECEC; }
+.navy-tile {
+    background-color: #1E1B58;
+    width: 54px;
+    height: 54px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.summary-number {
+    margin: 0;
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.summary-number.green { color: #059669; }
+.summary-number.navy { color: #1E1B58; }
+.summary-number.red { color: #DC2626; }
+
+.summary-label {
+    margin: 8px 0 4px 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #475569;
+}
+
+.summary-sub {
+    margin: 0;
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+.standing.good { color: #059669; font-weight: 700; }
+.standing.warn { color: #D97706; font-weight: 700; }
+
+/* ---------- Weekly Chart ---------- */
+.panel {
+    padding: 32px 36px;
+    margin-bottom: 20px;
+}
+
+.panel-head {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.panel h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    color: #1E1B58;
+}
+
+.panel-sub {
+    margin: 4px 0 0 0;
+    font-size: 14px;
+    color: #64748B;
+}
+
+.target-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    background-color: #E8F8F0;
+    border: 1px solid #BDEBD3;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #047857;
+    white-space: nowrap;
+}
+
+.target-pill i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #059669;
+    display: inline-block;
+}
+
+.weeks,
+.week-names {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+}
+
+.weeks {
+    margin-top: 28px;
+    align-items: end;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.week-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.week-count {
+    font-size: 13px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.track {
+    display: flex;
+    align-items: flex-end;
+    width: 68px;
+    height: 175px;
+    padding: 0 5px;
+    box-sizing: border-box;
+    background-color: #F1F5F9;
+    border-radius: 14px 14px 0 0;
+}
+
+.fill {
+    width: 100%;
+    min-height: 6px;
+    background: linear-gradient(180deg, #34D399, #059669);
+    border-radius: 10px 10px 0 0;
+    transition: height 0.4s ease;
+}
+
+.week-names {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+}
+
+/* ---------- Duty Card ---------- */
+.duty {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 28px;
+}
+
+.duty-text {
+    flex: 1;
+    font-size: 14px;
+    color: #475569;
+}
+
+.duty-text p {
+    margin: 2px 0;
+}
+
+.duty-text strong {
+    color: #1E1B58;
+}
+
+.qr-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background-color: #DC2626;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.qr-btn:hover {
+    background-color: #B91C1C;
+    transform: translateY(-1px);
+}
+
+.qr-btn img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+/* ---------- Footer ---------- */
+.studentPage .footer {
+    text-align: center;
+    font-size: 12px;
+    color: #94A3B8;
+    padding: 24px 0 20px 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+    .hero-inner,
+    .duty {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .month-picker {
+        width: 100%;
+    }
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+    .panel {
+        padding: 24px 20px;
+    }
+    .panel-head {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 640px) {
+    .studentPage .nav-item {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fill,
+    .summary-card,
+    .qr-btn {
+        transition: none;
+    }
+}
