@@ -1,135 +1,490 @@
-/* Admin dashboard extras. Load AFTER studentDashboard.css (it provides the shared styles). */
+@import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;600;700;800&display=swap');
 
-.kicker.red {
-    color: #FF4D6D;
+/* ---- Base & Topbar ----- */
+body.adminPage {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Kumbh Sans', Arial, sans-serif;
+    background: #F8FAFC;
+    color: #0F172A;
 }
 
-/* ----- Nav bar ----- */
-.nav {
-    gap: 18px;
-    font-size: 12px;
+.topbar {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 4%;
+    background-color: #FFFFFF;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
 }
-.nav-item img {
-    height: 16px;
+
+.brand {
+    height: 64px;
     width: auto;
+    border-radius: 50%;
+    object-fit: cover;
 }
-.nav-item,
-.nav a.nav-home {
+
+.nav {
     display: flex;
     align-items: center;
-    gap: 6px;
-    
-}
-.nav img {
-    height: 16px;
-    width: auto;
-    display: block;
-}
-.nav a.nav-home {
-    background-color: #C40000;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
+    font-weight: 700;
 }
 
-/* --- Day selector ---- */
-.day-label {
+.nav a,
+.nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #1E293B;
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav img {
+    height: 16px;
+    width: 16px;
+    object-fit: contain;
+    display: block;
+}
+
+.nav a.nav-home {
+    background-color: #DC2626;
+    color: #FFFFFF;
+    padding: 8px 16px;
+    border-radius: 10px;
+}
+
+.nav a.nav-home:hover {
+    background-color: #B91C1C;
+    color: #FFFFFF;
+}
+
+.nav a:not(.nav-home):hover,
+.nav-item:hover {
+    color: #DC2626;
+    cursor: pointer;
+}
+
+.wrap {
+    width: 100%;
+    max-width: 1100px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ---- Hero Banner & Date Picker ----- */
+.hero {
+    margin-top: -20px;
+    padding: 68px 0 112px 0;
+    background: linear-gradient(120deg, #2D2A82 0%, #261F66 55%, #3F1F4A 100%);
+    color: #FFFFFF;
+}
+
+.hero-inner {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.hero-kicker {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #FCA5A5;
+}
+
+.hero h1 {
+    margin: 6px 0 0 0;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.hero-controls {
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: center;
-    gap: 28px;
-    flex: 1;
+    gap: 14px;
 }
+
+.day-picker {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 280px;
+    padding: 10px 14px;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    color: #0F172A;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
+}
+
+.day-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 10px;
+}
+
 .day-label strong {
-    font-size: 22px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0F172A;
 }
+
 .day-label span {
-    font-size: 12px;
-    color: #6B7280;
-}
-.download-btn {
-    background-color: #C40000;
-    color: white;
-    border: none;
-    border-radius: 12px;
-    padding: 10px 20px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-}
-.download-btn:hover {
-    background-color: #9B0000;
-}
-
-/* --- Two-bar chart ---- */
-.chart .bar-col {
-    flex: 0 0 30%;
-}
-.bar.red {
-    background-color: #C40000;
-}
-.bar-value.red {
-    color: #C40000;
-}
-.bar-label {
-    margin-top: 4px;
     font-size: 11px;
-    color: #6B7280;
+    color: #64748B;
 }
 
-/* --- Students attendance table ----- */
-.table-card {
-    margin-top: 16px;
-    margin-bottom: 16px;
+.arrow {
+    background: #F1F5F9;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 20px;
+    line-height: 1;
+    color: #334155;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
+
+.arrow:hover {
+    background: #FEE2E2;
+    color: #DC2626;
+}
+
+.download-btn {
+    background-color: #DC2626;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 20px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 10px 20px rgba(220, 38, 38, 0.28);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.download-btn:hover {
+    background-color: #B91C1C;
+    transform: translateY(-1px);
+}
+
+/* ---- Floating Main Content & KPI Cards ----- */
+.content {
+    flex: 1;
+    margin-top: -76px;
+    position: relative;
+    z-index: 2;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.summary-card,
+.panel {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 22px;
+    box-shadow: 0 8px 24px rgba(30, 27, 88, 0.06);
+}
+
+.summary-card {
+    padding: 28px 20px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(30, 27, 88, 0.1);
+}
+
+.icon-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 14px auto;
+    border-radius: 14px;
+}
+
+.icon-tile img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.green-tile { background-color: #E8F8F0; }
+.indigo-tile { background-color: #EEF0FF; }
+.red-tile { background-color: #FDECEC; }
+
+.summary-number {
+    margin: 0;
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.summary-number.green { color: #059669; }
+.summary-number.navy { color: #1E1B58; }
+.summary-number.red { color: #DC2626; }
+
+.summary-label {
+    margin: 8px 0 4px 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #475569;
+}
+
+.summary-sub {
+    display: block;
+    margin: 0;
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+/* ---------- Panels & Two-Bar Chart ---------- */
+.panel {
+    padding: 32px 36px;
+    margin-bottom: 24px;
+}
+
+.panel-head {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.panel-kicker {
+    margin: 0 0 4px 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #64748B;
+}
+
+.chart-title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    color: #1E1B58;
+}
+
+.pill {
+    background-color: #EEF2FF;
+    border: 1px solid #C7D2FE;
+    color: #2D2A82;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+.chart {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 64px;
+    height: 210px;
+    padding: 16px 24px 0 24px;
+    background: repeating-linear-gradient(
+        to top,
+        #E2E8F0 0 1px,
+        transparent 1px 25%
+    ), #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+}
+
+.chart .bar-col {
+    flex: 0 0 120px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.bar {
+    width: 72px;
+    background: linear-gradient(180deg, #34D399, #059669);
+    border-radius: 10px 10px 0 0;
+    transition: height 0.4s ease;
+}
+
+.bar.red {
+    background: linear-gradient(180deg, #F87171, #DC2626);
+}
+
+.bar-value {
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #059669;
+}
+
+.bar-value.red {
+    color: #DC2626;
+}
+
+.bar-label {
+    margin: 8px 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.axis-title {
+    margin: 12px 0 0 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748B;
+}
+
+/* ---- Students Attendance Roster Table ---- */
+.table-header-wrap {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
 .table-title {
     margin: 0;
-    text-align: center;
     font-size: 22px;
+    font-weight: 800;
+    color: #1E1B58;
 }
+
 .table-sub {
-    margin: 2px 0 16px 0;
-    text-align: center;
-    font-size: 11px;
-    color: #6B7280;
+    margin: 4px 0 0 0;
+    font-size: 13px;
+    color: #64748B;
 }
+
 .table-head {
     display: flex;
     justify-content: space-between;
-    padding: 6px 14px;
-    font-size: 10px;
-    color: #6B7280;
-    border-bottom: 1px solid #E5E7EB;
+    padding: 8px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #64748B;
+    border-bottom: 1px solid #E2E8F0;
 }
+
 .band {
     display: flex;
     justify-content: space-between;
-    margin: 8px 0;
-    padding: 10px 14px;
-    border-radius: 8px;
-    color: white;
-    font-weight: bold;
+    align-items: center;
+    margin: 14px 0 6px 0;
+    padding: 11px 16px;
+    border-radius: 12px;
+    color: #FFFFFF;
+    font-weight: 700;
     font-size: 13px;
 }
+
 .band.green {
-    background-color: #0A9A3C;
+    background: linear-gradient(90deg, #059669, #10B981);
 }
+
 .band.red {
-    background-color: #C40000;
+    background: linear-gradient(90deg, #DC2626, #EF4444);
 }
+
 .row {
     display: flex;
     justify-content: space-between;
-    padding: 10px 14px;
-    font-size: 12px;
-    border-bottom: 1px solid #F3F4F6;
+    align-items: center;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: #1E293B;
+    border-bottom: 1px solid #F1F5F9;
+    transition: background-color 0.15s ease;
 }
+
+.row:hover {
+    background-color: #F8FAFC;
+}
+
+.row:last-child {
+    border-bottom: none;
+}
+
 .row span:first-child {
-    font-weight: bold;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.row span:last-child {
+    font-weight: 600;
+    color: #475569;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    text-align: center;
+    font-size: 12px;
+    color: #94A3B8;
+    padding: 24px 0 20px 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+    .hero-inner,
+    .hero-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 640px) {
-    .day-label {
-        flex-direction: column;
-        gap: 8px;
+    .nav-item {
+        display: none;
+    }
+    .panel {
+        padding: 24px 18px;
+    }
+    .chart {
+        gap: 28px;
     }
 }
