@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign-in Activity</title>
+  <link rel="stylesheet" href="/Group-7_Project-/cssFiles/activity.css">
+ </head>
+<body>
+
+    <header class="navbar">
+            <a class="logo" href="#" aria-label="Rathnaloka Prefects 2026">
+                <span class="logo-script">Rathnaloka</span>
+                <span class="logo-sub">Prefects 2026</span>
+            </a>
+        <nav class="nav-links">
+            <a href=""><img src="../pictures/home.png" class="">Home</a>
+            <a href=""><img src="../pictures/scan.png" class="">Scan</a>
+            <a href=""><img src="../pictures/userplus.png" class="">New Prefect</a>
+            <a href=""><img src="../pictures/UserRounded.png" class="">Registered Prefects</a>
+            <a href="activity.html"><img src="../pictures/adminshield.png" class="">Admin Settings</a>
+            <a href=""><img src="../pictures/switchIcon.png" class="">Switch Roles</a>
+            <a href=""><img src="../pictures/log-out.png" class="">Sign Out</a>
+        </nav>
+    </header>
+
+     <body class="authPage">
+        <main class="authShell">
+            <header class="authHero">
+                <div class="authIntro">
+                    <span class="portalBadge"><span aria-hidden="true"></span>Security Reports</span>
+                    <h1>Sign-in Activity</h1>
+                    <p>Students security reports and sign-in complaints</p>
+                </div>
+            </header>
+
+            <div class="authCardWrap">
+                <section class="authCard" aria-labelledby="studentLoginTitle">
+                    <h2 id="reports-heading" class="card-header">Student Reports</h2>
+                    <ul id="report-list" class="report-list"></ul>
+                </section>
+                <p class="authFooter">© 2026 Rathnaloka College Prefects’ Guild · All Rights Reserved</p>
+            </div>
+        </main>
+        <script type="module" src="/Group-7_Project-/jsFiles/activity.js"></script>
+    </body>
+</html>
