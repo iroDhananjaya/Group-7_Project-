@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registerd Prefects</title>
+    <link rel="stylesheet" href="../cssFiles/studentDashboard.css">
+    <link rel="stylesheet" href="../cssFiles/adminDashboard.css">
+    <link rel="stylesheet" href="../cssFiles/registeredPrefects.css">
+</head>
+<body>
+    <header class="topbar">
+        <img class="brand" src="../pictures/logo.jpg" alt="Prefects 2026">
+        <nav class="nav">
+            <a class="nav-item" href="adminDashboard.html"><img src="../pictures/home.png" alt="">Home</a>
+            <a class="nav-item" href="QRScanner.html"><img src="../pictures/scan.png" alt="">Scan</a>
+            <a class="nav-item" href="NewPrefect.html"><img src="../pictures/userplus.png" alt="">New Prefect</a>
+            <a class="nav-home" href="registeredPrefects.html"><img src="../pictures/UserRounded.png" alt="">Registered Prefects</a>
+            <a class="nav-item" href="#"><img src="../pictures/adminshield.png" alt="">Admin Settings</a>
+            <a class="nav-item" href="login.html"><img src="../pictures/switchIcon.png" alt="">Switch Roles</a>
+            <a class="nav-item" href="login.html" id="signOut"><img src="../pictures/signOutIcon.png" alt="">Sign Out</a>
+        </nav>
+    </header>
+    <main>
+    <div id="RegPdiv">
+        <h3 id="RegPh">Registered Prefects</h3>
+        <a href="NewPrefect.html"><button id="newprefectBtn">+ Add New Prefect</button></a>
+    </div>
+    <div class="elements">
+        
+        <div id="TP" class="bar2">
+            <p class="elementp" id="elementp2">👤Total Prefects</p>
+            <p class="elementp" id="elementp1">105</p>
+        </div>
+
+        <div id="AQR" class="bar2">
+            <p class="elementp" id="elementp2">⛶ Active QR Passes</p>
+            <p class="elementp" id="elementp1">95</p>
+        </div>
+
+        <div id="LA" class="bar2">
+            <p class="elementp" id="elementp2">🚨 Late Arrivals</p>
+            <p class="elementp" id="elementp1">5</p>
+        </div>
+
+    </div>
+    <br />
+    <p></p>
+    
+    <div >
+        <div class="elements" id="elements2">
+            <input type="text" placeholder=" 🔍︎ Search by Name or ID " id="search">
+            <p class="elementp2">All</p>
+            <P class="elementp2">Senior</P>
+            <p class="elementp2">Junior</p>
+        </div>
+    </div>
+    <br />
+    <p></p>
+    <table>
+        <tr class="row">
+            <th class="TH">Prefect ID</th>
+            <th>Full Name</th>
+            <th>Contact No</th>
+            <th >Rank</th>
+            <th>QR Code</th>
+            <th>Actions</th>
+        </tr>
+
+        <tr class="row">
+            <td>P0001</td>
+            <td>L M Sarath</td>
+            <td>0718456791</td>
+            <td>Senior</td>
+            <td><button class="QRBtn">View QR</button></td>
+            <td><button class="ABtn">Remove</button></td>
+        </tr>
+
+        <tr class="row">
+            <td>P0002</td>
+            <td>A B Perera</td>
+            <td>0718456791</td>
+            <td>Senior</td>
+            <td><button class="QRBtn">View QR</button></td>
+            <td><button class="ABtn">Remove</button></td>
+        </tr>
+
+        <tr class="row">
+            <td>P0003</td>
+            <td>R M Sumith</td>
+            <td>0718456791</td>
+            <td>Junior</td>
+            <td><button class="QRBtn">View QR</button></td>
+            <td><button class="ABtn">Remove</button></td>
+        </tr>
+
+        <tr class="row">
+            <td>P0004</td>
+            <td>D A Dayal</td>
+            <td>0718456791</td>
+            <td>Senior</td>
+            <td><button class="QRBtn">View QR</button></td>
+            <td><button class="ABtn">Remove</button></td>
+        </tr>
+
+        <tr class="row">
+            <td>P0005</td>
+            <td>K R Dinesh</td>
+            <td>0718456791</td>
+            <td>Junior</td>
+            <td><button class="QRBtn">View QR</button></td>
+            <td><button class="ABtn">Remove</button></td>
+        </tr>
+
+        <tr class="row">
+            <td>P0006</td>
+            <td>R M Kamal</td>
+            <td>0718456791</td>
+            <td>Junior</td>
+            <td><button class="QRBtn">View QR</button></td>
+            <td><button class="ABtn">Remove</button></td>
+        </tr>
+
+        <tr class="row">
+            <td>P0007</td>
+            <td>L M Pieris</td>
+            <td>0718456791</td>
+            <td>Junior</td>
+            <td><button class="QRBtn">View QR</button></td>
+            <td><button class="ABtn">Remove</button></td>
+        </tr>
+
+    </table>
+    </main>
+    <br />
+    
+    <p style="text-align: center; font-size: small;">&copy;2026 Group 07.All Rights Reserved.</p>
+</body>
+</html>
