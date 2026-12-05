@@ -14,15 +14,32 @@ const chart = document.getElementById('chart');
 const onTimeList = document.getElementById('onTimeList');
 const lateList = document.getElementById('lateList');
 
+const closeMenuBtn = document.getElementById("closeMenuBtn");
+const menuSectionContainer = document.getElementById("menuSectionContainer");
+const menuBtn = document.getElementById("menuBtn");
+
+menuBtn.addEventListener('click', ()=>{
+    menuSectionContainer.style = "display:block;";
+});
+
+closeMenuBtn.addEventListener('click', ()=>{
+    menuSectionContainer.style = "display:none;";
+});
+
 const currentDay = new Date();
 currentDay.setHours(0, 0, 0, 0);
 let viewedDay = new Date(currentDay);
+
 
 function toDateOnly(date) {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const day = String(date.getDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
+}
+
+function getViewedDateOnly() {
+    return toDateOnly(viewedDay);
 }
 
 function formatDay(date) {
@@ -53,7 +70,7 @@ function formatColomboTime(markedDate) {
 
     const timestamp = typeof markedDate === 'string'
         && !/(?:Z|[+-]\d{2}:?\d{2})$/i.test(markedDate)
-        ? `${markedDate.replace(' ', 'T')}Z`
+        ? `${markedDate.replace(' ', 'T')}+05:30`
         : markedDate;
     const date = new Date(timestamp);
     if (Number.isNaN(date.getTime())) {
@@ -123,7 +140,6 @@ async function getLateCount() {
 async function updateDay() {
     const dateOnly = toDateOnly(viewedDay);
     const label = formatDay(viewedDay);
-
     dayTitle.textContent = label;
     monthLabels.forEach((element) => {
         element.textContent = label;
@@ -166,8 +182,8 @@ async function updateDay() {
                 <div class="bar" style="height:${total > 0 ? (onTimeRecords.length / total) * 85 : 0}%"></div>
             </div>
             <div class="bar-col" title="Late: ${lateRecords.length}">
-                <span class="bar-value">${lateRecords.length}</span>
-                <div class="bar" style="height:${total > 0 ? (lateRecords.length / total) * 85 : 0}%; background-color: #C40000;"></div>
+                <span class="bar-value red">${lateRecords.length}</span>
+                <div class="bar red" style="height:${total > 0 ? (lateRecords.length / total) * 85 : 0}%"></div>
             </div>`;
 
         await renderAttendanceLists(onTimeRecords, lateRecords);
@@ -207,11 +223,11 @@ async function renderAttendanceLists(onTimeRecords, lateRecords) {
     }).join('');
 
     onTimeList.innerHTML = renderRows(onTimeRecords) || '<div class="table-row"><span>No records</span><span>—</span></div>';
-    lateList.innerHTML = renderRows(lateRecords) || '<div class="table-row"><span>No records</span><span>—</span></div>';
+    lateList.innerHTML = renderRows(lateRecords) || '<div class="table-row" ><span>No records</span><span>—</span></div>';
 }
 
 initializeDashboard().catch((error) => {
     console.error('Error initializing admin dashboard:', error);
 });
-
+export { currentDay, viewedDay, getViewedDateOnly, formatColomboTime };
 updateDay();

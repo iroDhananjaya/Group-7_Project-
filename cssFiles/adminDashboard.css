@@ -9,6 +9,40 @@ body.adminPage {
     font-family: 'Kumbh Sans', Arial, sans-serif;
     background: #F8FAFC;
     color: #0F172A;
+
+}
+
+#menuBtn {
+    background: none;
+    border: none;
+    display: none;
+}
+
+#menuSectionContainer {
+    display: none;
+}
+
+#closeMenuBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    background: #FFFFFF;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    z-index: 6;
+}
+
+#closeMenuBtn img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
 }
 
 .topbar {
@@ -19,9 +53,30 @@ body.adminPage {
     justify-content: space-between;
     align-items: center;
     padding: 10px 4%;
-    background-color: #FFFFFF;
+    background-color: #ffffff;
     border-radius: 0 0 20px 20px;
     box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+
+.logoContainer {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#logoImg {
+    height: 60px;
+    width: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+#logoTextImg {
+    height: 60px;
+    width: 150px;
+    object-fit: contain;
+    margin:0;
 }
 
 .brand {
@@ -241,11 +296,18 @@ body.adminPage {
     width: 24px;
     height: 24px;
     object-fit: contain;
+    filter: brightness(0) invert(1);
 }
 
-.green-tile { background-color: #E8F8F0; }
-.indigo-tile { background-color: #EEF0FF; }
-.red-tile { background-color: #FDECEC; }
+.green-tile {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), transparent 60%), #065F46;
+}
+.indigo-tile {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), transparent 60%), #3730A3;
+}
+.red-tile {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), transparent 60%), #B91C1C;
+}
 
 .summary-number {
     margin: 0;
@@ -306,9 +368,9 @@ body.adminPage {
 }
 
 .pill {
-    background-color: #EEF2FF;
+    background-color: #092375;
     border: 1px solid #C7D2FE;
-    color: #2D2A82;
+    color: white;
     font-size: 12px;
     font-weight: 700;
     padding: 6px 14px;
@@ -456,6 +518,11 @@ body.adminPage {
     font-weight: 600;
     color: #475569;
 }
+#menuSection{
+    display: none;
+}
+
+
 
 /* ---------- Footer ---------- */
 .footer {
@@ -472,19 +539,217 @@ body.adminPage {
         flex-direction: column;
         align-items: stretch;
     }
+    .nav a {
+        display: none;
+    }
+    .nav a.nav-home,
+    .nav a#signOut {
+        display: inline-flex;
+    }
     .summary-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .nav-item {
+        display: none;
+    }
+    #menuBtn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+        background: #F1F5F9;
+        border: 0;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+    #menuBtn img {
+        width: 20px;
+        height: 20px;
+    }
+    #menuSectionContainer {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(15, 23, 42, 0.48);
+        z-index: 5;
+    }
+    #menuSection {
+        display: flex;
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: min(320px, 86vw);
+        height: 100%;
+        padding: 72px 16px 24px;
+        box-sizing: border-box;
+        overflow-y: auto;
+        background-color: #FFFFFF;
+        border-radius: 16px 0 0 16px;
+        box-shadow: -8px 0 24px rgba(15, 23, 42, 0.12);
+    }
+    .menuSectionnav {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 4px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+    .menuSectionItem {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+        width: 100%;
+        padding: 10px 12px;
+        box-sizing: border-box;
+        color: #1E293B;
+        text-decoration: none;
+        text-align: left;
+        border-radius: 8px;
+        transition: color 0.2s ease, background-color 0.2s ease;
+    }
+    .menuSectionItem:hover {
+        color: #DC2626;
+        background-color: #FEF2F2;
+        cursor: pointer;
+    }
+    .menuSectionItem img {
+        flex: 0 0 16px;
+        height: 16px;
+        width: 16px;
+        object-fit: contain;
+        display: block;
+    }
+    #menuSectionContainer{
+        position: absolute;
+        background-color: rgba(0, 0, 0, 0.826);
+        width: 100%;
+        height: 100%;
+        z-index: 3;
     }
 }
 
 @media (max-width: 640px) {
+    #logoTextImg {
+        display: none;
+    }
+
+    .nav a {
+        display: none;
+    }
+    .nav a.nav-home,
+    .nav a#signOut {
+        display: inline-flex;
+    }
     .nav-item {
         display: none;
     }
+    .topbar {
+        padding: 8px 16px;
+    }
+    .brand {
+        height: 52px;
+    }
+    .wrap {
+        padding: 0 16px;
+    }
+    .hero {
+        padding: 48px 0 88px;
+    }
+    .hero h1 {
+        font-size: clamp(30px, 8vw, 38px);
+    }
+    .day-picker {
+        width: 100%;
+        min-width: 0;
+    }
+    .day-label {
+        padding: 0 4px;
+    }
+    .day-label strong {
+        font-size: 14px;
+    }
+    .download-btn {
+        width: 100%;
+        white-space: normal;
+    }
+    .content {
+        margin-top: -60px;
+    }
+    .summary-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .summary-card {
+        padding: 22px 16px;
+    }
+    .summary-number {
+        font-size: 40px;
+    }
     .panel {
-        padding: 24px 18px;
+        padding: 22px 16px;
+        border-radius: 18px;
+    }
+    .panel-head {
+        flex-direction: column;
+        align-items: flex-start;
     }
     .chart {
-        gap: 28px;
+        gap: clamp(16px, 8vw, 32px);
+        height: 190px;
+        padding: 16px 12px 0;
+    }
+    .chart .bar-col {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+    .bar {
+        width: clamp(44px, 18vw, 64px);
+    }
+    .table-head,
+    .row {
+        padding-right: 10px;
+        padding-left: 10px;
+        gap: 12px;
+    }
+    .row {
+        font-size: 13px;
+    }
+    .row span:first-child {
+        overflow-wrap: anywhere;
+    }
+    .band {
+        gap: 8px;
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+    #closeMenuBtn {
+        top: 12px;
+        right: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .topbar {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+    .nav {
+        gap: 8px;
+    }
+    .nav a.nav-home,
+    .nav a#signOut {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+    .chart {
+        gap: 12px;
+    }
+    .bar {
+        width: 42px;
     }
 }

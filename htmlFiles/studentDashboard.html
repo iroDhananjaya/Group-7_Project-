@@ -5,19 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Student Dashboard | Prefects 2026</title>
   <link rel="stylesheet" href="../cssFiles/studentPage.css">
+  <link rel="stylesheet" href="../cssFiles/adminDashboard.css">
 </head>
 <body class="studentPage">
   <!-- Navigation bar -->
   <header class="topbar">
-    <img class="brand" src="../pictures/brandMark.png" alt="Prefects 2026">
+    <div class="logoContainer">
+      <img class="brand" src="../pictures/logo.jpg" alt="Prefects 2026">
+      <img src="../pictures/logoText.jpg" alt="Rathnaloka" id="logoTextImg">
+    </div>
     <nav class="nav">
       <a class="nav-home" href="studentDashboard.html">Home</a>
-      <span class="nav-item">
+      <span class="nav-item" style="display: flex; align-items: center;">
         <img src="../pictures/userIcon.png" alt="">
         <span id="userName">Student</span>
       </span>
-      <a class="nav-item" href="login.html"><img src="../pictures/switchIcon.png" alt="">Switch Roles</a>
-      <a class="nav-item" href="login.html" id="signOut"><img src="../pictures/signOutIcon.png" alt="">Sign Out</a>
+      <button class="nav-item" id="switchRoles"><img src="../pictures/switchIcon.png" alt="" >Switch Roles</button>
+      <button class="nav-item" id="signOut"><img src="../pictures/signOutIcon.png" alt="">Sign Out</button>
+      <button class="nav-item" id="menuBtn"><img src="../pictures/menu.png" alt="" ></button>
     </nav>
   </header>
 
@@ -66,7 +71,7 @@
           <h2>On-time attendance in the Month</h2>
           <p class="panel-sub">Weekly punctuality breakdown (Days before 7:15 AM) &bull; <span id="chartMonth">October 2026</span></p>
         </div>
-        <span class="target-pill"><i></i>Target: 5 Days / Week</span>
+        <span class="target-pill">Target: 5 Days / Week</span>
       </div>
       <div class="weeks" id="weeks" role="img" aria-label="On-time days per week"></div>
       <div class="week-names" id="weekNames"></div>
@@ -82,8 +87,21 @@
       <button class="qr-btn" id="showQr"><img src="../pictures/qrIcon.png" alt="">Show Duty QR Badge</button>
     </section>
   </main>
+  <div id="menuSectionContainer">
+    <button id="closeMenuBtn"><img src="../pictures/cross.png" alt=""></button>
+    <div id="menuSection">
+      
+      <nav class="menuSectionnav">
+        <button class="menuSectionItem" id="switchRoles" style="background: none; border: none; cursor: pointer;"><img src="../pictures/switchIcon.png" alt="" >Switch Roles</button>
+        <button class="menuSectionItem" id="signOut" style="background: none; border: none; cursor: pointer;"><img src="../pictures/signOutIcon.png" alt="">Sign Out</button>
+        
+      </nav>
+    </div>
+  </div>
 
   <footer class="footer">&copy; 2026, Group 07. All Rights Reserved.</footer>
-  <script src="../jsFiles/studentDashboar.js"></script>
+  <script type="module" src="../jsFiles/signout.js"></script>
+  <script type="module" src="../jsFiles/studentDashboard.js"></script>
+  
 </body>
 </html>

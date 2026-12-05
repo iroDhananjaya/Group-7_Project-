@@ -9,15 +9,19 @@
 <body class="adminPage">
   <!-- Navigation bar -->
   <header class="topbar">
-    <img class="brand" src="../pictures/logo.jpg" alt="Prefects 2026">
+    <div class="logoContainer">
+      <img class="brand" src="../pictures/logo.jpg" alt="Prefects 2026">
+      <img src="../pictures/logoText.jpg" alt="Rathnaloka" id="logoTextImg">
+    </div>
     <nav class="nav">
       <a class="nav-home" href="adminDashboard.html"><img src="../pictures/home.png" alt="">Home</a>
       <a class="nav-item" href="QRScanner.html"><img src="../pictures/scan.png" alt="">Scan</a>
       <a class="nav-item" href="NewPrefect.html"><img src="../pictures/userplus.png" alt="">New Prefect</a>
       <a class="nav-item" href="registeredPrefects.html"><img src="../pictures/UserRounded.png" alt="">Registered Prefects</a>
       <a class="nav-item" href="#"><img src="../pictures/adminshield.png" alt="">Admin Settings</a>
-      <a class="nav-item" href="login.html"><img src="../pictures/switchIcon.png" alt="">Switch Roles</a>
-      <a class="nav-item" href="login.html" id="signOut"><img src="../pictures/signOutIcon.png" alt="">Sign Out</a>
+      <a class="nav-item" ><img src="../pictures/switchIcon.png" alt="">Switch Roles</a>
+      <a class="nav-item"  id="signOut"><img src="../pictures/signOutIcon.png" alt="">Sign Out</a>
+      <button class="nav-item" id="menuBtn"><img src="../pictures/menu.png" alt="" ></button>
     </nav>
   </header>
 
@@ -98,22 +102,37 @@
 
       <div class="band green">
         <span>Attendance On Time</span>
-        <span>Before 7.20 a.m</span>
+        <span>Before 7.00 a.m</span>
       </div>
       <div id="onTimeList"></div>
 
       <div class="band red">
         <span>Late Attendance</span>
-        <span>After 7.20 a.m</span>
+        <span>After 7.00 a.m</span>
       </div>
       <div id="lateList"></div>
     </section>
   </main>
+  <div id="menuSectionContainer">
+    <button id="closeMenuBtn"><img src="../pictures/cross.png" alt=""></button>
+    <div id="menuSection">
+      
+      <nav class="menuSectionnav">
+        <a  href="QRScanner.html" class="menuSectionItem"><img src="../pictures/scan.png" alt="">Scan</a>
+        <a  href="NewPrefect.html" class="menuSectionItem"><img src="../pictures/userplus.png" alt="">New Prefect</a>
+        <a  href="registeredPrefects.html" class="menuSectionItem"><img src="../pictures/UserRounded.png" alt="">Registered Prefects</a>
+        <a  href="#" class="menuSectionItem"><img src="../pictures/adminshield.png" alt="">Admin Settings</a>
+        <a   class="menuSectionItem"><img src="../pictures/switchIcon.png" alt="">Switch Roles</a>
+        <a   class="menuSectionItem"><img src="../pictures/signOutIcon.png" alt="">Sign Out</a>
+      </nav>
+    </div>
+  </div>
+  
 
   <footer class="footer">&copy; 2026, Group 07. All Rights Reserved.</footer>
   <script type="module" src="../jsFiles/adminDashboard.js"></script>
-  
-  
-  <script src="../jsFiles/adminDashboardPage.js"></script>
+  <script type="module" src="../jsFiles/signOut.js"></script>
+  <script type="module" src="../jsFiles/createReport.js"></script>
+
 </body>
 </html>

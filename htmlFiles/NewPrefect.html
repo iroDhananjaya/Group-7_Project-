@@ -9,47 +9,73 @@
         <link rel="stylesheet" href="../cssFiles/NewPrefect.css">
     </head>
 
-    <body>
+    <body class="newPrefectPage">
 
-    <header class="topbar">
-    <img class="brand" src="../pictures/logo.jpg" alt="Prefects 2026">
-    <nav class="nav">
-      <a class="nav-item" href="adminDashboard.html"><img src="../pictures/home.png" alt="">Home</a>
-      <a class="nav-item" href="QRScanner.html"><img src="../pictures/scan.png" alt="">Scan</a>
-      <a class="nav-home" href="NewPrefect.html"><img src="../pictures/userplus.png" alt="">New Prefect</a>
-      <a class="nav-item" href="registeredPrefects.html"><img src="../pictures/UserRounded.png" alt="">Registered Prefects</a>
-      <a class="nav-item" href="#"><img src="../pictures/adminshield.png" alt="">Admin Settings</a>
-      <a class="nav-item" href="login.html"><img src="../pictures/switchIcon.png" alt="">Switch Roles</a>
-      <a class="nav-item" href="login.html" id="signOut"><img src="../pictures/signOutIcon.png" alt="">Sign Out</a>
-    </nav>
-  </header>
+        <header class="topbar">
+            <div class="logoContainer">
+                <img class="brand" src="../pictures/logo.jpg" alt="Prefects 2026">
+                <img src="../pictures/logoText.jpg" alt="Rathnaloka" id="logoTextImg">
+            </div>
+            <nav class="nav">
+                <a class="nav-item" href="adminDashboard.html"><img src="../pictures/home.png" alt="" id="home">Home</a>
+                <a class="nav-item" href="QRScanner.html"><img src="../pictures/scan.png" alt="" id="scanBtn">Scan</a>
+                <a class="nav-home" href="NewPrefect.html"><img src="../pictures/userplus.png" alt="" id="newPrefectBtn">New Prefect</a>
+                <a class="nav-item" href="registeredPrefects.html"><img src="../pictures/UserRounded.png" alt="" id="registeredPrefectsBtn">Registered Prefects</a>
+                <a class="nav-item" href="#"><img src="../pictures/adminshield.png" alt="" id="adminSettingsBtn">Admin Settings</a>
+                <a class="nav-item" ><img src="../pictures/switchIcon.png" alt="" id="switchRolesBtn">Switch Roles</a>
+                <a class="nav-item"  id="signOut"><img src="../pictures/signOutIcon.png" alt="" id="signOutBtn">Sign Out</a>
+                <button class="nav-item" id="menuBtn" type="button" aria-label="Open navigation"><img src="../pictures/menu.png" alt=""></button>
+
+            </nav>
+        </header>
 
         <main class="page-container">
             <div class="page-intro">
                 <span class="Register">Register</span>
                 <h1>New Prefect</h1>
-                <p>A unique prefect code and QR identity card are generated automatically.</p>
+                <p>A unique prefect code and QR identity card can obtained<br /> by submitting this form.</p>
             </div>
 
             <form class="form-card">
-            <div class="form-group">
-                <label for="name">Prefect name</label>
-                <input type="text" id="name" name="name" placeholder="Full name" required><br/>
-            </div>
+                <div class="form-group">
+                    <label for="prefectId">Prefect ID</label>
+                    <input type="text" id="prefectId" name="id" placeholder="between 1-100" pattern="[1-9][0-9]?" required><br/>
+                </div>
+                <div class="form-group">
+                    <label for="name">Prefect name</label>
+                    <input type="text" id="name" name="name" placeholder="A.B.C.Perera" required><br/>
+                </div>
+                <div class="form-group">
+                    <label for="index">Prefect Index No</label>
+                    <input type="text" id="index" name="index" placeholder="Enter prefect Index" required><br/>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="num" placeholder="student@example.com"required>
+                </div>
 
-            <div class="form-group">
-                <label for="num">Contact number</label>
-                <input type="tel" id="num" name="num" placeholder="0771234567"required>
-            </div>
-
-            <button type="submit" class="submit-btn">Save &amp; generate QR code</button>
+                <button type="submit" class="submit-btn">Save &amp; request QR code</button>
 
             </form>
         </main>
+        <div id="menuSectionContainer">
+            <button id="closeMenuBtn" type="button" aria-label="Close navigation"><img src="../pictures/cross.png" alt=""></button>
+            <div id="menuSection">
+                <nav class="menuSectionnav">
+                    <a href="adminDashboard.html" class="menuSectionItem"><img src="../pictures/home.png" alt="">Home</a>
+                    <a href="NewPrefect.html" class="menuSectionItem"><img src="../pictures/userplus.png" alt="">New Prefect</a>
+                    <a href="registeredPrefects.html" class="menuSectionItem"><img src="../pictures/UserRounded.png" alt="">Registered Prefects</a>
+                    <a href="#" class="menuSectionItem"><img src="../pictures/adminshield.png" alt="">Admin Settings</a>
+                    <a  class="menuSectionItem"><img src="../pictures/switchIcon.png" alt="">Switch Roles</a>
+                    <a  class="menuSectionItem"><img src="../pictures/signOutIcon.png" alt="">Sign Out</a>
+                </nav>
+            </div>
+        </div>
 
         <footer class="page-footer">
             <p>&copy; 2026 Group 07.All Rights Reserved.</p>
         </footer>
         <script type="module" src="../jsFiles/signout.js"></script>
+        <script type="module" src="../jsFiles/newPrefect.js"></script>
     </body>
 </html>
