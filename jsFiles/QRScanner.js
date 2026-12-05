@@ -3,21 +3,9 @@ import { supabase } from './supabaseClient.js';
 const startBtn = document.getElementById('startBtn');
 const stopBtn = document.getElementById('stopBtn');
 const resultElement = document.getElementById('result');
-const menuBtn = document.getElementById('menuBtn');
-const closeMenuBtn = document.getElementById('closeMenuBtn');
-const menuSectionContainer = document.getElementById('menuSectionContainer');
 
 let scanner = null;
 let isMarkingAttendance = false;
-let lastNoQrLogAt = 0;
-
-menuBtn.addEventListener('click', () => {
-    menuSectionContainer.style.display = 'block';
-});
-
-closeMenuBtn.addEventListener('click', () => {
-    menuSectionContainer.style.display = 'none';
-});
 
 startBtn.disabled = true;
 startBtn.addEventListener('click', startScanner);
@@ -59,72 +47,22 @@ async function initializeScannerAccess() {
     startBtn.disabled = false;
 }
 
-async function startScanner() {
+function startScanner() {
     if (scanner || isMarkingAttendance) {
         return;
     }
 
-    if (!window.isSecureContext) {
-        resultElement.textContent = 'Camera access requires HTTPS or localhost.';
-        return;
-    }
-
-    if (typeof Html5Qrcode === 'undefined') {
-        resultElement.textContent = 'The QR scanner library did not load. Check your connection and reload.';
-        return;
-    }
-
-    if (typeof Html5QrcodeSupportedFormats === 'undefined') {
-        resultElement.textContent = 'The QR scanner library did not load correctly. Reload the page and try again.';
-        return;
-    }
-
-    startBtn.disabled = true;
-    resultElement.textContent = 'Requesting camera access...';
-
-    try {
-        const cameras = await Html5Qrcode.getCameras();
-        if (!cameras.length) {
-            throw new Error('No cameras were found on this device.');
-        }
-
-        const camera = cameras.find(({ label }) => /back|rear|environment/i.test(label)) || cameras[0];
-        scanner = new Html5Qrcode('reader', {
-            formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE]
-        });
-        await scanner.start(
-            camera.id,
-            {
-                fps: 15,
-                qrbox: (viewfinderWidth, viewfinderHeight) => {
-                    const size = Math.floor(Math.min(viewfinderWidth, viewfinderHeight) * 0.8);
-                    return { width: size, height: size };
-                }
-            },
-            markAttendance,
-            (scanError) => {
-                if (!isMarkingAttendance) {
-                    resultElement.textContent = 'Scanning... keep a clear QR code centered in the frame.';
-                    const now = Date.now();
-                    if (now - lastNoQrLogAt >= 5000) {
-                        console.info('Scanner is active but has not decoded a QR code yet:', scanError);
-                        lastNoQrLogAt = now;
-                    }
-                }
-            }
-        );
-        console.info('QR scanner started on camera:', camera.label || camera.id);
-        resultElement.textContent = 'Camera is active. Center a QR code in the frame.';
-    } catch (error) {
+    scanner = new Html5Qrcode('reader');
+    scanner.start(
+        { facingMode: 'environment' },
+        { fps: 10, qrbox: 250 },
+        markAttendance,
+        () => {}
+    ).catch((error) => {
         scanner = null;
         console.error('Unable to start QR scanner:', error);
-        const details = error instanceof Error ? error.message : String(error);
-        resultElement.textContent = `Unable to start the camera: ${details}`;
-    } finally {
-        if (!isMarkingAttendance) {
-            startBtn.disabled = false;
-        }
-    }
+        resultElement.textContent = 'Unable to start the camera. Check camera permissions and try again.';
+    });
 }
 
 async function markAttendance(studentId) {
