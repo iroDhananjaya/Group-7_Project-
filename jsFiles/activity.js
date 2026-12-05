@@ -1,11 +1,39 @@
-// Sample data — replace with a fetch() to your backend.
-const reports = [
-  { name: "Dhananjaya", message: "I have faced, login issue recently",  id: "P-0001" },
-  { name: "Student-1",  message: "I can't mark the attendance",         id: "P-0002" },
-  { name: "Student-2",  message: "My attendance percentage didn't visible", id: "P-0002" }
-];
+import { supabase } from './supabaseClient.js';
 
 const list = document.getElementById("report-list");
+const menuBtn = document.getElementById("menuBtn");
+const closeMenuBtn = document.getElementById("closeMenuBtn");
+const menuSectionContainer = document.getElementById("menuSectionContainer");
+const mobileSignOut = document.getElementById("mobileSignOut");
+const signOutLink = document.getElementById("signOut");
+
+menuBtn.addEventListener("click", () => {
+  menuSectionContainer.style.display = "block";
+});
+
+closeMenuBtn.addEventListener("click", () => {
+  menuSectionContainer.style.display = "none";
+});
+
+mobileSignOut.addEventListener("click", () => {
+  signOutLink.click();
+});
+
+signOutLink.addEventListener("click", async (event) => {
+  event.preventDefault();
+
+  try {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      throw error;
+    }
+
+    window.location.href = "../index.html";
+  } catch (error) {
+    console.error("Unable to sign out:", error);
+    window.alert("Unable to sign out. Please try again.");
+  }
+});
 
 function renderReports(items) {
   list.innerHTML = "";
@@ -15,9 +43,11 @@ function renderReports(items) {
     return;
   }
 
-  items.forEach(({ name, message, id }) => {
+  items.forEach(({ name, message, indexNumber }) => {
     const li = document.createElement("li");
     li.className = "report";
+
+    console.log("Rendering report:", { name, message, indexNumber });
 
     const text = document.createElement("div");
     const n = document.createElement("div");
@@ -28,26 +58,40 @@ function renderReports(items) {
     m.textContent = message;
     text.append(n, m);
 
-    const badge = document.createElement("span");
-    badge.className = "report-id";
-    badge.textContent = id;
 
-    li.append(text, badge);
+
+    const indexBadge = document.createElement("span");
+    indexBadge.className = "report-index";
+    indexBadge.textContent = indexNumber;
+
+    li.append(text, indexBadge);
     list.appendChild(li);
   });
 }
 
-renderReports(reports);
+async function loadReports() {
+  try {
+    const { data, error } = await supabase
+      .from('studentReports')
+      .select('full_name,index_number,description');
 
-// Navbar: highlight the clicked link
-/*document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", e => {
-    e.preventDefault();
-    document.querySelectorAll(".nav-links a").forEach(a => {
-      a.classList.remove("active");
-      a.removeAttribute("aria-current");
+    if (error) {
+      throw error;
+    }
+
+    renderReports(data.map((report) => ({
+      name: report.full_name,
+      message: report.description,
+      indexNumber: report.index_number,
+    })));
+  } catch (error) {
+    console.error('Error fetching reports:', error.message, {
+      code: error.code,
+      details: error.details,
+      hint: error.hint,
     });
-    link.classList.add("active");
-    link.setAttribute("aria-current", "page");
-  });
-});*/
+    list.innerHTML = '<li class="empty">Unable to load reports. Check the browser console for details.</li>';
+  }
+}
+
+loadReports();

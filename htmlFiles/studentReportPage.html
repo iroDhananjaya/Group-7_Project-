@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Report an Issue | Prefects 2026</title>
+    <link rel="stylesheet" href="../cssFiles/adminDashboard.css">
+    <link rel="stylesheet" href="../cssFiles/activity.css">
+    <link rel="stylesheet" href="../cssFiles/studentReportPage.css">
+</head>
+<body class="adminPage authPage">
+    <header class="topbar">
+        <div class="logoContainer">
+            <img class="brand" src="../pictures/logo.jpg" alt="Prefects 2026">
+            <img src="../pictures/logoText.jpg" alt="Rathnaloka" id="logoTextImg">
+        </div>
+        <nav class="nav" aria-label="Main navigation">
+            <a class="nav-home" href="studentReportPage.html" aria-current="page">Report an Issue</a>
+            <a class="nav-item" href="/Group-7_Project-/index.html" id="returnToLogin">Return to Login Page</a>
+        </nav>
+    </header>
+
+    <div id="menuSectionContainer" aria-hidden="true">
+        <button id="closeMenuBtn" type="button" aria-label="Close navigation">
+            <img src="../pictures/cross.png" alt="">
+        </button>
+        <div id="menuSection">
+            <nav class="menuSectionnav" aria-label="Mobile navigation">
+                <a href="studentDashboard.html" class="menuSectionItem">Home</a>
+                <a href="studentReportPage.html" class="menuSectionItem" aria-current="page">Report an Issue</a>
+                <a href="../index.html" class="menuSectionItem">
+                    <img src="../pictures/switchIcon.png" alt="">Switch Roles
+                </a>
+                <button class="menuSectionItem" id="mobileSignOut" type="button">
+                    <img src="../pictures/signOutIcon.png" alt="">Sign Out
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <main class="authShell">
+        <header class="authHero">
+            <div class="authIntro">
+                <span class="portalBadge">Student Support</span>
+                <h1>Report an Issue</h1>
+                <p>Let us know about a concern so the prefect team can follow up.</p>
+            </div>
+        </header>
+
+        <div class="authCardWrap">
+            <section class="authCard" aria-labelledby="studentReportTitle">
+                <h2 id="studentReportTitle" class="card-header">Submit a Student Report</h2>
+                <p class="report-intro-copy">Complete the details below to share your concern.</p>
+                <form class="report-form" id="studentReportForm">
+                    <div class="report-field">
+                        <label for="studentName">Student name</label>
+                        <input id="studentName" name="studentName" type="text"
+                            placeholder="Enter your name" autocomplete="name" required>
+                    </div>
+
+                    <div class="report-field">
+                        <label for="prefectId">Prefect ID</label>
+                        <input id="prefectId" name="prefectId" type="text"
+                            placeholder="Enter your Prefect ID" required>
+                    </div>
+
+                    <div class="report-field">
+                        <label for="issueDescription">Description of the issue</label>
+                        <textarea id="issueDescription" name="issueDescription"
+                            placeholder="Describe the issue" required></textarea>
+                    </div>
+
+                    <button class="report-submit" type="submit">Send report</button>
+                    <p class="report-status" id="reportStatus" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+            <p class="authFooter">© 2026 Rathnaloka College Prefects’ Guild · All Rights Reserved</p>
+        </div>
+    </main>
+
+    <script type="module" src="../jsFiles/signout.js"></script>
+    <script type="module" src="../jsFiles/studentReportPage.js"></script>
+</body>
+</html>

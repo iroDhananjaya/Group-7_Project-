@@ -4,30 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign-in Activity</title>
-  <link rel="stylesheet" href="/Group-7_Project-/cssFiles/activity.css">
+  <link rel="stylesheet" href="../cssFiles/adminDashboard.css">
+  <link rel="stylesheet" href="../cssFiles/activity.css">
  </head>
-<body class="authPage">
+<body class="adminPage authPage">
+    <header class="topbar">
+    <div class="logoContainer">
+      <img class="brand" src="../pictures/logo.jpg" alt="Prefects 2026">
+      <img src="../pictures/logoText.jpg" alt="Rathnaloka" id="logoTextImg">
+    </div>
+    <nav class="nav">
+      <a class="nav-item" href="adminDashboard.html"><img src="../pictures/home.png" alt="">Home</a>
+      <a class="nav-item" href="QRScanner.html"><img src="../pictures/scan.png" alt="">Scan</a>
+      <a class="nav-item" href="NewPrefect.html"><img src="../pictures/userplus.png" alt="">New Prefect</a>
+      <a class="nav-item" href="registeredPrefects.html"><img src="../pictures/UserRounded.png" alt="">Registered Prefects</a>
+      <a class="nav-home" href="activity.html" aria-current="page"><img src="../pictures/adminshield.png" alt="">Admin Settings</a>
+      <a class="nav-item" href="../index.html" id="switchRoles"><img src="../pictures/switchIcon.png" alt="">Switch Roles</a>
+      <a class="nav-item"  id="signOut"><img src="../pictures/signOutIcon.png" alt="">Sign Out</a>
+      <button class="nav-item" id="menuBtn" type="button" aria-label="Open navigation"><img src="../pictures/menu.png" alt=""></button>
+    </nav>
+  </header>
 
-    <header class="navbar">
-            <a class="logo" href="#" aria-label="Rathnaloka Prefects 2026">
-                <span class="logo-script">Rathnaloka</span>
-                <span class="logo-sub">Prefects 2026</span>
-            </a>
-        <nav class="nav-links">
-            <a href=""><img src="../pictures/home.png" class="">Home</a>
-            <a href=""><img src="../pictures/scan.png" class="">Scan</a>
-            <a href=""><img src="../pictures/userplus.png" class="">New Prefect</a>
-            <a href=""><img src="../pictures/UserRounded.png" class="">Registered Prefects</a>
-            <a href="activity.html"><img src="../pictures/adminshield.png" class="">Admin Settings</a>
-            <a href=""><img src="../pictures/switchIcon.png" class="">Switch Roles</a>
-            <a href=""><img src="../pictures/log-out.png" class="">Sign Out</a>
-        </nav>
-    </header>
+    <div id="menuSectionContainer">
+        <button id="closeMenuBtn" type="button" aria-label="Close navigation"><img src="../pictures/cross.png" alt=""></button>
+        <div id="menuSection">
+            <nav class="menuSectionnav">
+                <a href="adminDashboard.html" class="menuSectionItem"><img src="../pictures/home.png" alt="">Home</a>
+                <a href="QRScanner.html" class="menuSectionItem"><img src="../pictures/scan.png" alt="">Scan</a>
+                <a href="NewPrefect.html" class="menuSectionItem"><img src="../pictures/userplus.png" alt="">New Prefect</a>
+                <a href="registeredPrefects.html" class="menuSectionItem"><img src="../pictures/UserRounded.png" alt="">Registered Prefects</a>
+                <a href="activity.html" class="menuSectionItem" aria-current="page"><img src="../pictures/adminshield.png" alt="">Admin Settings</a>
+                <a href="../index.html" class="menuSectionItem"><img src="../pictures/switchIcon.png" alt="">Switch Roles</a>
+                <button class="menuSectionItem" id="mobileSignOut" type="button"><img src="../pictures/signOutIcon.png" alt="">Sign Out</button>
+            </nav>
+        </div>
+    </div>
 
         <main class="authShell">
             <header class="authHero">
                 <div class="authIntro">
-                    <span class="portalBadge"><span aria-hidden="true"></span>Security Reports</span>
+                    <span class="portalBadge">Security Reports</span>
                     <h1>Sign-in Activity</h1>
                     <p>Students security reports and sign-in complaints</p>
                 </div>
@@ -41,6 +57,6 @@
                 <p class="authFooter">© 2026 Rathnaloka College Prefects’ Guild · All Rights Reserved</p>
             </div>
         </main>
-        <script type="module" src="/Group-7_Project-/jsFiles/activity.js"></script>
+        <script type="module" src="../jsFiles/activity.js"></script>
     </body>
 </html>

@@ -83,5 +83,5 @@ loginForm.addEventListener('submit', async (event) => {
         return;
     }
 
-    window.location.assign('QRScanner.html');
+    window.location.assign('adminDashboard.html');
 });
