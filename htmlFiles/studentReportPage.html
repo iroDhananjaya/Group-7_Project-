@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../cssFiles/adminDashboard.css">
     <link rel="stylesheet" href="../cssFiles/activity.css">
     <link rel="stylesheet" href="../cssFiles/studentReportPage.css">
+    <link rel="stylesheet" href="../cssFiles/signOutConfirmation.css">
 </head>
 <body class="adminPage authPage">
     <header class="topbar">
@@ -17,6 +18,9 @@
         <nav class="nav" aria-label="Main navigation">
             <a class="nav-home" href="studentReportPage.html" aria-current="page">Report an Issue</a>
             <a class="nav-item" href="/Group-7_Project-/index.html" id="returnToLogin">Return to Login Page</a>
+            <button class="nav-item" id="menuBtn" type="button" aria-label="Open navigation menu">
+                <img src="../pictures/menu.png" alt="">
+            </button>
         </nav>
     </header>
 
@@ -31,7 +35,7 @@
                 <a href="../index.html" class="menuSectionItem">
                     <img src="../pictures/switchIcon.png" alt="">Switch Roles
                 </a>
-                <button class="menuSectionItem" id="mobileSignOut" type="button">
+                <button class="menuSectionItem" id="signOut" type="button">
                     <img src="../pictures/signOutIcon.png" alt="">Sign Out
                 </button>
             </nav>
@@ -77,6 +81,15 @@
             <p class="authFooter">© 2026 Rathnaloka College Prefects’ Guild · All Rights Reserved</p>
         </div>
     </main>
+    <div class="signOutConfirmation">
+        <div class="signOutConfirmationContent" role="dialog" aria-modal="true" aria-labelledby="signOutConfirmationText">
+            <p id="signOutConfirmationText">Are you sure you want to sign out?</p>
+            <div class="signOutConfirmationButtons">
+                <button id="confirmSignOut" type="button">Yes</button>
+                <button id="cancelSignOut" type="button">No</button>
+            </div>
+        </div>
+    </div>
 
     <script type="module" src="../jsFiles/signout.js"></script>
     <script type="module" src="../jsFiles/studentReportPage.js"></script>

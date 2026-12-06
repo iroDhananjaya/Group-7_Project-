@@ -52,8 +52,9 @@ async function initializeDashboard() {
 
     const { data: student, error } = await supabase
         .from('students')
-        .select('student_id, full_name')
+        .select('student_id, full_name, is_active')
         .ilike('email', user.email.trim())
+        .eq('is_active', true)
         .maybeSingle();
 
     if (error) {
@@ -61,7 +62,9 @@ async function initializeDashboard() {
     }
 
     if (!student) {
-        throw new Error('No student profile found for the signed-in user');
+        await supabase.auth.signOut();
+        window.location.replace('/Group-7_Project-/htmlFiles/studentLogin.html');
+        return;
     }
 
     studentId = student.student_id;

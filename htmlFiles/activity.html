@@ -6,6 +6,7 @@
   <title>Sign-in Activity</title>
   <link rel="stylesheet" href="../cssFiles/adminDashboard.css">
   <link rel="stylesheet" href="../cssFiles/activity.css">
+  <link rel="stylesheet" href="../cssFiles/signOutConfirmation.css">
  </head>
 <body class="adminPage authPage">
     <header class="topbar">
@@ -57,6 +58,16 @@
                 <p class="authFooter">© 2026 Rathnaloka College Prefects’ Guild · All Rights Reserved</p>
             </div>
         </main>
+        <div class="signOutConfirmation">
+            <div class="signOutConfirmationContent" role="dialog" aria-modal="true" aria-labelledby="signOutConfirmationText">
+                <p id="signOutConfirmationText">Are you sure you want to sign out?</p>
+                <div class="signOutConfirmationButtons">
+                    <button id="confirmSignOut" type="button">Yes</button>
+                    <button id="cancelSignOut" type="button">No</button>
+                </div>
+            </div>
+        </div>
+        <script type="module" src="../jsFiles/signout.js"></script>
         <script type="module" src="../jsFiles/activity.js"></script>
     </body>
 </html>
