@@ -1,29 +1,31 @@
 import { supabase } from './supabaseClient.js';
 
-const StudentemailInput = document.getElementById('Studentemail');
-const StudentpasswordInput = document.getElementById('Studentpassword');
-const signInButton = document.getElementById('signInBtn');
+const loginForm = document.getElementById('studentLoginForm');
+const emailInput = document.getElementById('Studentemail');
+const passwordInput = document.getElementById('Studentpassword');
+const errorElement = document.getElementById('studentLoginError');
 
+loginForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    errorElement.hidden = true;
 
+    try {
+        const { error } = await supabase.auth.signInWithPassword({
+            email: emailInput.value.trim(),
+            password: passwordInput.value
+        });
 
-signInButton.addEventListener('click', async () => {
+        if (error) {
+            console.error('Error signing in:', error.message);
+            errorElement.textContent = `Unable to sign in: ${error.message}`;
+            errorElement.hidden = false;
+            return;
+        }
 
-    const StudentemailValue = StudentemailInput.value.trim();
-    const StudentpasswordValue = StudentpasswordInput.value;
-
-    const { data, error } = await supabase.auth.signInWithPassword({
-        email: StudentemailValue,
-        password: StudentpasswordValue
-    });
-
-    if (error) {
-        console.error('Error signing in:', error.message);
-        alert('Error signing in: ' + error.message);
-    }
-    else {
-        console.log('Signed in successfully:', data);
-        alert('Signed in successfully!');
-        // Redirect to another page or perform other actions after successful sign-in
-        window.location.href = '/Group-7_Project-/htmlFiles/studentDashboard.html'; // Redirect to student dashboard
+        window.location.assign('/Group-7_Project-/htmlFiles/studentDashboard.html');
+    } catch (error) {
+        console.error('Error signing in:', error);
+        errorElement.textContent = `Unable to sign in: ${error instanceof Error ? error.message : String(error)}`;
+        errorElement.hidden = false;
     }
 });

@@ -326,6 +326,32 @@
         padding: 18px 16px 104px;
     }
 
+    .authHeader {
+        gap: 8px;
+    }
+
+    .authBrand {
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .authBrand span {
+        min-width: 0;
+    }
+
+    .authBrand small {
+        font-size: 9px;
+        letter-spacing: 0.08em;
+    }
+
+    .roleLoginLink {
+        flex-shrink: 0;
+        gap: 6px;
+        padding: 8px 10px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
     .authIntro {
         margin-top: 42px;
     }

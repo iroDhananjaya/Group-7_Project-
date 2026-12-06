@@ -3,38 +3,72 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Student Login</title>
+        <title>Student Login | Rathnaloka Prefects</title>
         <link rel="stylesheet" href="/Group-7_Project-/cssFiles/stuAndAdmLogin.css">
     </head>
-    <body>
-        <div id="headRibbon">
-            <div id="logo">
-                <img src="/Group-7_Project-/pictures/brandMark.png" alt="Logo" >
-                <p>Group 07 Portal<br /><span>Secure Management System</span></p>
-            </div>
-            <div id="ribbonText">
-                <div id="Htext1">Secure access</div>
-                <div id="Htext2">2026</div>
-            </div>
-        </div>
-        <div id="loginContainer">
-            <h1>Student Login</h1>
-            <h5>Enter Username and Password to get access to the system</h5>
-            <div id="loginForm">
-                    <div class="inputField">
-                        <div class="inputLabel"><label for="Studentemail">Username</label></div>
-                        <input type="email" id="Studentemail" name="username" placeholder="Enter your Email as username" class="loginInput" required>
-                    </div>
+    <body class="authPage">
+        <main class="authShell">
+            <section class="authHero">
+                <header class="authHeader">
+                    <a class="authBrand" href="/Group-7_Project-/htmlFiles/studentLogin.html">
+                        <img src="/Group-7_Project-/pictures/logo.jpg" alt="Rathnaloka College Prefects' Guild">
+                        <span>
+                            <strong>Rathnaloka Prefects</strong>
+                            <small>Secure portal · 2026</small>
+                        </span>
+                    </a>
+                    <a class="roleLoginLink" href="/Group-7_Project-/htmlFiles/adminLogin.html">
+            
+                        <span>Admin Login</span>
+                    </a>
+                </header>
+
+                <div class="authIntro">
+                    <span class="portalBadge">Prefects Guild Member Portal</span>
+                    <h1>Welcome, Student</h1>
+                    <p>Sign in with your registered email to view attendance and duty information.</p>
+                </div>
+            </section>
+
+            <section class="authCardWrap" aria-label="Student sign in">
+                <div class="authCard">
+                    <form id="studentLoginForm" class="authForm">
+                        <div class="authField">
+                            <label for="Studentemail">Email address</label>
+                            <div class="authInputWrap">
+                                <span class="fieldIcon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
+                                </span>
+                                <input type="email" id="Studentemail" name="email" placeholder="Enter your registered email" autocomplete="username" required>
+                            </div>
+                        </div>
+
+                        <div class="authField">
+                            <label for="Studentpassword">Password</label>
+                            <div class="authInputWrap">
+                                <span class="fieldIcon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/><path d="M12 14v3"/></svg>
+                                </span>
+                                <input type="password" id="Studentpassword" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                            </div>
+                        </div>
+
+                        <p id="studentLoginError" class="authError" role="alert" hidden></p>
+
+                        <button class="authSubmitButton" id="signInBtn" type="submit">
+                            <span>Sign in</span>
+                            <span aria-hidden="true">→</span>
+                        </button>
+                    </form>
 
                     <div class="roleSwitch">
-                        <p>Have problem in Login?</p>
-                        <a href="/Group-7_Project-/htmlFiles/adminLogin.html">Report an Issue</a>
+                        <p>Are you an administrator?</p>
+                        <a href="/Group-7_Project-/htmlFiles/adminLogin.html">Go to Admin Login</a>
                     </div>
-                </section>
-                <p class="authFooter">© 2026 Rathnaloka College Prefects’ Guild · All Rights Reserved</p>
-            </div>
+                </div>
+                <p class="authFooter">© 2026 Rathnaloka College Prefects' Guild · All Rights Reserved</p>
+            </section>
         </main>
-        <!-- <script src="/Group-7_Project-/jsFiles/login.js"></script> -->
         <script type="module" src="/Group-7_Project-/jsFiles/studentLogin.js"></script>
     </body>
 </html>
