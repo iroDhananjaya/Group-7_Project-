@@ -6,6 +6,7 @@
   <title>Student Dashboard | Prefects 2026</title>
   <link rel="stylesheet" href="../cssFiles/studentPage.css">
   <link rel="stylesheet" href="../cssFiles/adminDashboard.css">
+  <link rel="stylesheet" href="../cssFiles/signOutConfirmation.css">
 </head>
 <body class="studentPage">
   <!-- Navigation bar -->
@@ -95,8 +96,17 @@
         <a href="studentReportPage.html" class="menuSectionItem"><img src="../pictures/adminshield.png" alt="">Report an Issue</a>
         <button class="menuSectionItem" id="switchRoles" style="background: none; border: none; cursor: pointer;"><img src="../pictures/switchIcon.png" alt="" >Switch Roles</button>
         <button class="menuSectionItem" id="signOut" style="background: none; border: none; cursor: pointer;"><img src="../pictures/signOutIcon.png" alt="">Sign Out</button>
-        
       </nav>
+    </div>
+  </div>
+
+  <div class="signOutConfirmation">
+    <div class="signOutConfirmationContent" role="dialog" aria-modal="true" aria-labelledby="signOutConfirmationText">
+      <p id="signOutConfirmationText">Are you sure you want to sign out?</p>
+      <div class="signOutConfirmationButtons">
+        <button id="confirmSignOut" type="button">Yes</button>
+        <button id="cancelSignOut" type="button">No</button>
+      </div>
     </div>
   </div>
 

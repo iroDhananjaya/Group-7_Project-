@@ -6,6 +6,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>QR Scanner</title>
         <link rel="stylesheet" href="../cssFiles/QRScanner.css">
+        <link rel="stylesheet" href="../cssFiles/signOutConfirmation.css">
     </head>
     <body class="qrScannerPage">
         <header class="topbar">
@@ -60,6 +61,15 @@
             
         </div>
         <p class="authFooter">© 2026 Rathnaloka College Prefects’ Guild · All Rights Reserved</p>
+        <div class="signOutConfirmation">
+            <div class="signOutConfirmationContent" role="dialog" aria-modal="true" aria-labelledby="signOutConfirmationText">
+                <p id="signOutConfirmationText">Are you sure you want to sign out?</p>
+                <div class="signOutConfirmationButtons">
+                    <button id="confirmSignOut" type="button">Yes</button>
+                    <button id="cancelSignOut" type="button">No</button>
+                </div>
+            </div>
+        </div>
   
         <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
         <script type="module" src="../jsFiles/QRScanner.js"></script>

@@ -4,8 +4,6 @@ const list = document.getElementById("report-list");
 const menuBtn = document.getElementById("menuBtn");
 const closeMenuBtn = document.getElementById("closeMenuBtn");
 const menuSectionContainer = document.getElementById("menuSectionContainer");
-const mobileSignOut = document.getElementById("mobileSignOut");
-const signOutLink = document.getElementById("signOut");
 
 menuBtn.addEventListener("click", () => {
   menuSectionContainer.style.display = "block";
@@ -13,26 +11,6 @@ menuBtn.addEventListener("click", () => {
 
 closeMenuBtn.addEventListener("click", () => {
   menuSectionContainer.style.display = "none";
-});
-
-mobileSignOut.addEventListener("click", () => {
-  signOutLink.click();
-});
-
-signOutLink.addEventListener("click", async (event) => {
-  event.preventDefault();
-
-  try {
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      throw error;
-    }
-
-    window.location.href = "../index.html";
-  } catch (error) {
-    console.error("Unable to sign out:", error);
-    window.alert("Unable to sign out. Please try again.");
-  }
 });
 
 function renderReports(items) {

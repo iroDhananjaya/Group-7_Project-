@@ -200,6 +200,31 @@
   border-bottom: 1px solid #e5e7eb;
 }
 
+.remove-button {
+    flex: 0 0 auto;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: #991B1B;
+    color: #FFFFFF;
+    cursor: pointer;
+    font: inherit;
+}
+
+.remove-button:hover:not(:disabled) {
+    background: #7F1D1D;
+}
+
+.remove-button:focus-visible {
+    outline: 3px solid #FCA5A5;
+    outline-offset: 2px;
+}
+
+.remove-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
 #reports-heading {
     text-align: center;
 }

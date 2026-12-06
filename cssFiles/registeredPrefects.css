@@ -1,0 +1,147 @@
+main {
+    width: calc(100% - 32px);
+    max-width: 1100px;
+    margin: 24px auto;
+}
+
+#RegPdiv {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+#newprefectBtn {
+    background-color: rgba(154, 158, 238, 0.873);
+    font-family: sans-serif;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+#newprefectBtn:hover {
+    background-color: rgb(160, 162, 192);
+}
+
+#RegPh {
+    color: rgb(214, 216, 213);
+}
+
+.bar2 {
+    background-color: white;
+    color: black;
+    font-weight: bold;
+    padding: 12px;
+    border-radius: 5px;
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.elements {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.elementp {
+    text-align: center;
+    margin: 0;
+    font-size: 0.75em;
+    display: inline;
+}
+
+.elementp1 {
+    display: block;
+}
+
+#LA {
+    background-color: rgba(201, 44, 44, 0.997);
+}
+
+#AQR {
+    background-color: rgb(104, 214, 104);
+}
+
+#search {
+    display: inline;
+    width: 60%;
+    max-width: 700px;
+    box-sizing: border-box;
+    border-radius: 5px;
+    font-size: 1.2em;
+    min-height: 40px;
+    padding: 10px;
+}
+
+.elementp2 {
+    text-align: center;
+    margin: 0;
+    font-size: 1em;
+    display: block;
+    background-color: rgba(205, 202, 202, 0.978);
+    color: black;
+    padding: 6px;
+    border-radius: 5px;
+    font-family: verdana;
+    font-weight: 600;
+}
+
+#elements2 {
+    width: 100%;
+}
+
+.report{
+    background-color: rgba(31, 35, 106, 0.873);
+    font-family: sans-serif;
+    font-weight: bold;
+    border-radius: 5px;
+    margin: 5px;
+}
+
+.QRBtn {
+    border-radius: 5px;
+}
+
+.ABtn {
+    border-radius: 5px;
+}
+
+.QRBtn:hover {
+    background-color: rgb(181, 173, 173);
+}
+
+.ABtn:hover {
+    background-color: rgba(205, 94, 94, 0.997);
+}
+
+.elementp2:hover {
+    background-color:  rgb(181, 173, 173);
+}
+
+#tablediv {
+    overflow: auto;
+    max-height: 300px;
+}
+
+@media (max-width: 640px) {
+    main {
+        width: calc(100% - 24px);
+        margin: 16px auto;
+    }
+
+    #RegPdiv {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .elements:not(#elements2) {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    #search {
+        width: 100%;
+        font-size: 1rem;
+    }
+}

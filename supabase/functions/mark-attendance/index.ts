@@ -79,6 +79,21 @@ Deno.serve(async (request) => {
         return jsonResponse({ error: 'A valid student_id is required.' }, 400);
     }
 
+    const { data: student, error: studentError } = await adminClient
+        .from('students')
+        .select('is_active')
+        .eq('student_id', studentId)
+        .maybeSingle();
+
+    if (studentError) {
+        console.error('Unable to verify prefect status:', studentError);
+        return jsonResponse({ error: 'Unable to verify prefect status.' }, 500);
+    }
+
+    if (!student || !student.is_active) {
+        return jsonResponse({ error: 'This prefect is no longer active.' }, 403);
+    }
+
     const now = new Date();
     const localParts = new Intl.DateTimeFormat('en-US', {
         timeZone: 'Asia/Colombo',

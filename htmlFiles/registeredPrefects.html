@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign-in Activity</title>
+  <link rel="stylesheet" href="../cssFiles/adminDashboard.css">
+  <link rel="stylesheet" href="../cssFiles/activity.css">
+  <link rel="stylesheet" href="../cssFiles/signOutConfirmation.css">
+ </head>
+<body class="adminPage authPage">
+    <header class="topbar">
+    <div class="logoContainer">
+      <img class="brand" src="../pictures/logo.jpg" alt="Prefects 2026">
+      <img src="../pictures/logoText.jpg" alt="Rathnaloka" id="logoTextImg">
+    </div>
+    <nav class="nav">
+      <a class="nav-item" href="adminDashboard.html"><img src="../pictures/home.png" alt="">Home</a>
+      <a class="nav-item" href="QRScanner.html"><img src="../pictures/scan.png" alt="">Scan</a>
+      <a class="nav-item" href="NewPrefect.html"><img src="../pictures/userplus.png" alt="">New Prefect</a>
+      <a class="nav-home" href="registeredPrefects.html" aria-current="page"><img src="../pictures/UserRounded.png" alt="">Registered Prefects</a>
+      <a class="nav-item" href="activity.html"><img src="../pictures/adminshield.png" alt="">Admin Settings</a>
+      <a class="nav-item" href="../index.html" id="switchRoles"><img src="../pictures/switchIcon.png" alt="">Switch Roles</a>
+      <a class="nav-item"  id="signOut"><img src="../pictures/signOutIcon.png" alt="">Sign Out</a>
+      <button class="nav-item" id="menuBtn" type="button" aria-label="Open navigation"><img src="../pictures/menu.png" alt=""></button>
+    </nav>
+  </header>
+
+    <div id="menuSectionContainer">
+        <button id="closeMenuBtn" type="button" aria-label="Close navigation"><img src="../pictures/cross.png" alt=""></button>
+        <div id="menuSection">
+            <nav class="menuSectionnav">
+                <a href="adminDashboard.html" class="menuSectionItem"><img src="../pictures/home.png" alt="">Home</a>
+                <a href="QRScanner.html" class="menuSectionItem"><img src="../pictures/scan.png" alt="">Scan</a>
+                <a href="NewPrefect.html" class="menuSectionItem"><img src="../pictures/userplus.png" alt="">New Prefect</a>
+                <a href="registeredPrefects.html" class="menuSectionItem" aria-current="page"><img src="../pictures/UserRounded.png" alt="">Registered Prefects</a>
+                <a href="activity.html" class="menuSectionItem"><img src="../pictures/adminshield.png" alt="">Admin Settings</a>
+                <a href="../index.html" class="menuSectionItem"><img src="../pictures/switchIcon.png" alt="">Switch Roles</a>
+                <a class="menuSectionItem" id="signOut"><img src="../pictures/signOutIcon.png" alt="">Sign Out</a>
+            </nav>
+        </div>
+    </div>
+
+        <main class="authShell">
+            <header class="authHero">
+                <div class="authIntro">
+                    <span class="portalBadge">System Registered Prefects</span>
+                    <h1>Registered Prefects</h1>
+                    <p>A list of all registered prefects in the system.</p>
+                </div>
+            </header>
+
+            <div class="authCardWrap">
+                <section class="authCard" aria-labelledby="studentLoginTitle">
+                    <h2 id="reports-heading" class="card-header">All Registered Prefects</h2>
+                    <p id="registeredPrefectsStatus" role="status" aria-live="polite"></p>
+                    <div id="report-list" class="report-list"></div>
+                </section>
+                <p class="authFooter">&copy; 2026 Group 7, All Rights Reserved</p>
+            </div>
+        </main>
+        <div class="signOutConfirmation">
+            <div class="signOutConfirmationContent" role="dialog" aria-modal="true" aria-labelledby="signOutConfirmationText">
+                <p id="signOutConfirmationText">Are you sure you want to sign out?</p>
+                <div class="signOutConfirmationButtons">
+                    <button id="confirmSignOut" type="button">Yes</button>
+                    <button id="cancelSignOut" type="button">No</button>
+                </div>
+            </div>
+        </div>
+        <script type="module" src="../jsFiles/signout.js"></script>
+        <script type="module" src="../jsFiles/registeredPrefects.js"></script>
+    </body>
+</html>

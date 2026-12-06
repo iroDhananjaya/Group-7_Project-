@@ -4,8 +4,6 @@ const reportStatus = document.getElementById('reportStatus');
 const menuBtn = document.getElementById('menuBtn');
 const closeMenuBtn = document.getElementById('closeMenuBtn');
 const menuSectionContainer = document.getElementById('menuSectionContainer');
-const mobileSignOut = document.getElementById('mobileSignOut');
-const signOutButton = document.getElementById('signOut');
 
 function closeMenu() {
     menuSectionContainer.style.display = 'none';
@@ -25,7 +23,6 @@ menuSectionContainer.addEventListener('click', (event) => {
         closeMenu();
     }
 });
-mobileSignOut.addEventListener('click', () => signOutButton.click());
 document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
         closeMenu();

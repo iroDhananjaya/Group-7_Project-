@@ -311,8 +311,7 @@ h1{
         display: none;
     }
 
-    .qrScannerPage .nav a.nav-home,
-    .qrScannerPage .nav a#signOut {
+    .qrScannerPage .nav a.nav-home {
         display: inline-flex;
     }
 
@@ -412,8 +411,7 @@ h1{
         gap: 8px;
     }
 
-    .qrScannerPage .nav a.nav-home,
-    .qrScannerPage .nav a#signOut {
+    .qrScannerPage .nav a.nav-home {
         padding: 8px 10px;
         font-size: 12px;
     }
@@ -434,8 +432,7 @@ h1{
         gap: 6px;
     }
 
-    .qrScannerPage .nav a.nav-home,
-    .qrScannerPage .nav a#signOut {
+    .qrScannerPage .nav a.nav-home {
         gap: 4px;
         padding: 7px 8px;
         font-size: 11px;
