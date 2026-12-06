@@ -1,4 +1,5 @@
-.signOutConfirmation {
+.signOutConfirmation,
+.prefectSaveDialogue {
     display: none;
     position: fixed;
     inset: 0;
@@ -6,7 +7,8 @@
     background: rgba(15, 23, 42, 0.72);
 }
 
-.signOutConfirmationContent {
+.signOutConfirmationContent,
+.prefectSaveDialogueContent {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -20,21 +22,24 @@
     transform: translate(-50%, -50%);
 }
 
-.signOutConfirmationContent p {
+.signOutConfirmationContent p,
+.prefectSaveDialogueContent p {
     margin: 0;
     font-size: 15px;
     font-weight: 600;
     line-height: 1.5;
 }
 
-.signOutConfirmationButtons {
+.signOutConfirmationButtons,
+.prefectSaveDialogueButtons {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
     margin-top: 20px;
 }
 
-.signOutConfirmationButtons button {
+.signOutConfirmationButtons button,
+.prefectSaveDialogueButtons button {
     min-width: 76px;
     padding: 9px 16px;
     border: 0;
@@ -42,6 +47,15 @@
     cursor: pointer;
     font: inherit;
     font-weight: 600;
+}
+
+#okBtn {
+    background: #F1F5F9;
+    color: #1E293B;
+}
+
+#okBtn:hover {
+    background: #E2E8F0;
 }
 
 #confirmSignOut {
@@ -62,7 +76,8 @@
     background: #E2E8F0;
 }
 
-.signOutConfirmationButtons button:focus-visible {
+.signOutConfirmationButtons button:focus-visible,
+.prefectSaveDialogueButtons button:focus-visible {
     outline: 3px solid #818CF8;
     outline-offset: 2px;
 }
