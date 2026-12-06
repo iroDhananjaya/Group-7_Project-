@@ -26,15 +26,27 @@ closeMenuBtn.addEventListener('click', ()=>{
     menuSectionContainer.style = "display:none;";
 });
 
-const currentDay = new Date();
-currentDay.setHours(0, 0, 0, 0);
+function getColomboDateOnly(date = new Date()) {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Colombo',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+    }).formatToParts(date).reduce((values, part) => {
+        values[part.type] = part.value;
+        return values;
+    }, {});
+
+    return new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day)));
+}
+
+const currentDay = getColomboDateOnly();
 let viewedDay = new Date(currentDay);
 
-
 function toDateOnly(date) {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
+    const year = date.getUTCFullYear();
+    const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(date.getUTCDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
 }
 
@@ -44,6 +56,7 @@ function getViewedDateOnly() {
 
 function formatDay(date) {
     return date.toLocaleDateString('en-GB', {
+        timeZone: 'UTC',
         year: 'numeric',
         month: 'long',
         day: '2-digit'
@@ -51,9 +64,9 @@ function formatDay(date) {
 }
 
 function isCurrentDay(date) {
-    return date.getFullYear() === currentDay.getFullYear()
-        && date.getMonth() === currentDay.getMonth()
-        && date.getDate() === currentDay.getDate();
+    return date.getUTCFullYear() === currentDay.getUTCFullYear()
+        && date.getUTCMonth() === currentDay.getUTCMonth()
+        && date.getUTCDate() === currentDay.getUTCDate();
 }
 
 const colomboTimeFormatter = new Intl.DateTimeFormat('en-GB', {
@@ -70,7 +83,7 @@ function formatColomboTime(markedDate) {
 
     const timestamp = typeof markedDate === 'string'
         && !/(?:Z|[+-]\d{2}:?\d{2})$/i.test(markedDate)
-        ? `${markedDate.replace(' ', 'T')}+05:30`
+        ? `${markedDate.replace(' ', 'T')}Z`
         : markedDate;
     const date = new Date(timestamp);
     if (Number.isNaN(date.getTime())) {
@@ -81,12 +94,20 @@ function formatColomboTime(markedDate) {
 }
 
 prevDayBtn.addEventListener('click', () => {
-    viewedDay = new Date(viewedDay.getFullYear(), viewedDay.getMonth(), viewedDay.getDate() - 1);
+    viewedDay = new Date(Date.UTC(
+        viewedDay.getUTCFullYear(),
+        viewedDay.getUTCMonth(),
+        viewedDay.getUTCDate() - 1
+    ));
     updateDay();
 });
 nextDayBtn.addEventListener('click', () => {
     if (!isCurrentDay(viewedDay)) {
-        viewedDay = new Date(viewedDay.getFullYear(), viewedDay.getMonth(), viewedDay.getDate() + 1);
+        viewedDay = new Date(Date.UTC(
+            viewedDay.getUTCFullYear(),
+            viewedDay.getUTCMonth(),
+            viewedDay.getUTCDate() + 1
+        ));
         updateDay();
     }
 });
