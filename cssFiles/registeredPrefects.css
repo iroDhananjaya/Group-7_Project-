@@ -56,6 +56,8 @@ main{
     width: 60%;
     border-radius: 5px;
     font-size: 1.2em;
+    height: 20px;
+    padding: 10px;
 }
 .elementp2{
     text-align: center;
@@ -79,15 +81,18 @@ table{
     width: 100%;
     table-layout: fixed;
     text-align: justify;
+    
+   
 }
 tr{
     text-align: center;
     
 }
+
 th{
     text-align: center;
     width: 100px;
-    font-size: 1.4em;  
+    font-size: 1.4em;     
 }
 td{
     width: 100px;
@@ -108,4 +113,8 @@ td{
 }
 .elementp2:hover{
     background-color:  rgb(181, 173, 173);
+}
+#tablediv{
+    overflow-y: auto;
+    max-height: 300px;
 }
