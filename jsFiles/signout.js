@@ -1,9 +1,12 @@
 import { supabase } from './supabaseClient.js';
 
-const signOutButton = document.getElementById('signOut');
-const switchRolesButton = document.getElementById('switchRoles');
+const signOutButtons = document.querySelectorAll('[id="signOut"]');
+const switchRolesButtons = new Set(
+    Array.from(document.querySelectorAll('[id="switchRoles"]'))
+        .map((element) => element.closest('button, a') || element)
+);
 
-signOutButton.addEventListener('click', async () => {
+async function signOut() {
     const { error } = await supabase.auth.signOut();
 
     if (error) {
@@ -17,9 +20,17 @@ signOutButton.addEventListener('click', async () => {
         // Redirect to the login page or perform other actions after successful sign-out
         window.location.href = '/Group-7_Project-/index.html'; // Redirect to student login page
     }
-});
+}
 
-switchRolesButton.addEventListener('click', () => {
+function switchRoles() {
     // Redirect to the login page or perform other actions for switching roles
     window.location.href = '/Group-7_Project-/index.html'; // Redirect to login page
+}
+
+signOutButtons.forEach((button) => {
+    button.addEventListener('click', signOut);
+});
+
+switchRolesButtons.forEach((button) => {
+    button.addEventListener('click', switchRoles);
 });

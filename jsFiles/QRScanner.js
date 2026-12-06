@@ -3,9 +3,20 @@ import { supabase } from './supabaseClient.js';
 const startBtn = document.getElementById('startBtn');
 const stopBtn = document.getElementById('stopBtn');
 const resultElement = document.getElementById('result');
+const menuBtn = document.getElementById('menuBtn');
+const closeMenuBtn = document.getElementById('closeMenuBtn');
+const menuSectionContainer = document.getElementById('menuSectionContainer');
 
 let scanner = null;
 let isMarkingAttendance = false;
+
+menuBtn.addEventListener('click', () => {
+    menuSectionContainer.style.display = 'block';
+});
+
+closeMenuBtn.addEventListener('click', () => {
+    menuSectionContainer.style.display = 'none';
+});
 
 startBtn.disabled = true;
 startBtn.addEventListener('click', startScanner);

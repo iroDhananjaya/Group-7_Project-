@@ -1,16 +1,29 @@
 import { supabase } from './supabaseClient.js';
 
 const userName = document.getElementById('userName');
+const dutyName = document.getElementById('dutyName');
 const monthTitle = document.getElementById('monthTitle');
+const chartMonth = document.getElementById('chartMonth');
 const onTimeCount = document.getElementById('onTime');
 const percentage = document.getElementById('percent');
 const lateCount = document.getElementById('late');
-const totalMarked = document.getElementById('totalMarked');
 const prevMonthBtn = document.getElementById('prevMonth');
 const nextMonthBtn = document.getElementById('nextMonth');
-const monthHint = document.getElementById('monthHint');
-const monthLabels = document.querySelectorAll('.monthText');
-const chart = document.getElementById('chart');
+const weeks = document.getElementById('weeks');
+const weekNames = document.getElementById('weekNames');
+
+const closeMenuBtn = document.getElementById("closeMenuBtn");
+const menuSectionContainer = document.getElementById("menuSectionContainer");
+const menuBtn = document.getElementById("menuBtn");
+
+menuBtn.addEventListener('click', ()=>{
+    menuSectionContainer.style = "display:block;";
+});
+
+closeMenuBtn.addEventListener('click', ()=>{
+    menuSectionContainer.style = "display:none;";
+});
+
 
 let studentId;
 
@@ -35,6 +48,7 @@ async function initializeDashboard() {
         || user.user_metadata?.name
         || user.email;
     userName.textContent = fallbackName;
+    dutyName.textContent = fallbackName;
 
     const { data: student, error } = await supabase
         .from('students')
@@ -52,6 +66,7 @@ async function initializeDashboard() {
 
     studentId = student.student_id;
     userName.textContent = student.full_name || fallbackName;
+    dutyName.textContent = student.full_name || fallbackName;
     await updateMonth();
 }
 
@@ -113,15 +128,22 @@ function drawChart(attendanceDates, daysInMonth) {
     });
 
     const maxCount = Math.max(...weeklyCounts, 1);
-    chart.innerHTML = weeklyCounts.map((count, index) => {
+    weeks.style.gridTemplateColumns = `repeat(${weekCount}, 1fr)`;
+    weekNames.style.gridTemplateColumns = `repeat(${weekCount}, 1fr)`;
+    weeks.innerHTML = weeklyCounts.map((count, index) => {
         const height = (count / maxCount) * 85;
         return `
-            <div class="bar-col" title="Week ${index + 1}: ${count} on time">
-                <span class="bar-value">${count}</span>
-                <div class="bar" style="height:${height}%"></div>
+            <div class="week-col" title="Week ${index + 1}: ${count} on-time days">
+                <span class="week-count">${count}d</span>
+                <div class="track">
+                    <div class="fill" style="height:${height}%"></div>
+                </div>
             </div>
         `;
     }).join('');
+    weekNames.innerHTML = weeklyCounts.map((_, index) =>
+        `<span>Week ${index + 1}</span>`
+    ).join('');
 }
 
 async function updateMonth() {
@@ -134,19 +156,15 @@ async function updateMonth() {
     });
 
     monthTitle.textContent = label;
-    monthLabels.forEach((element) => {
-        element.textContent = label;
-    });
-    monthHint.style.display = isCurrentMonth(viewedMonth) ? 'block' : 'none';
-    monthHint.textContent = 'You are viewing the current month.';
+    chartMonth.textContent = label;
     prevMonthBtn.disabled = false;
     nextMonthBtn.disabled = isCurrentMonth(viewedMonth);
 
     onTimeCount.textContent = '...';
     lateCount.textContent = '...';
     percentage.textContent = '...';
-    totalMarked.textContent = 'Total marked: ...';
-    chart.textContent = 'Loading attendance chart...';
+    weeks.textContent = 'Loading attendance chart...';
+    weekNames.textContent = '';
 
     try {
         const daysInMonth = new Date(
@@ -170,8 +188,7 @@ async function updateMonth() {
         percentage.textContent = total > 0
             ? `${((onTime / total) * 100).toFixed(2)}%`
             : '0%';
-        totalMarked.textContent = `Total marked: ${total}`;
-        chart.setAttribute('aria-label', `On-time attendance per week for ${label}`);
+        weeks.setAttribute('aria-label', `On-time attendance per week for ${label}`);
         drawChart(attendanceDates, daysInMonth);
     } catch (error) {
         console.error('Error fetching attendance for selected month:', error);
@@ -182,8 +199,8 @@ async function updateMonth() {
         onTimeCount.textContent = '—';
         lateCount.textContent = '—';
         percentage.textContent = '—';
-        totalMarked.textContent = 'Total marked: —';
-        chart.textContent = 'Attendance chart unavailable.';
+        weeks.textContent = 'Attendance chart unavailable.';
+        weekNames.textContent = '';
     }
 }
 
@@ -207,6 +224,6 @@ initializeDashboard().catch((error) => {
     onTimeCount.textContent = '—';
     lateCount.textContent = '—';
     percentage.textContent = '—';
-    totalMarked.textContent = 'Total marked: —';
-    chart.textContent = 'Attendance chart unavailable.';
+    weeks.textContent = 'Attendance chart unavailable.';
+    weekNames.textContent = '';
 });

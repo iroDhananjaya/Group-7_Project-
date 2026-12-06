@@ -1,0 +1,314 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+.studentReportPage {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    margin: 0;
+    padding: 28px clamp(20px, 8.3vw, 90px) 20px;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(116, 0, 224, 0.96) 0%, rgba(79, 0, 190, 0.84) 38%, transparent 76%),
+        linear-gradient(112deg, #10005f 0%, #4100ad 52%, #10005f 100%);
+    color: #FFFFFF;
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+.report-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+}
+
+.portal-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.portal-brand img {
+    display: block;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+}
+
+.portal-brand span {
+    display: grid;
+    gap: 3px;
+}
+
+.portal-brand strong {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.portal-brand small {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 9px;
+}
+
+.security-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 10px;
+}
+
+.security-status span:first-child {
+    padding: 6px 11px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    color: #FFFFFF;
+}
+
+.report-main {
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+    margin: auto;
+    padding: 44px 0 38px;
+}
+
+.report-intro {
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+.report-intro h1 {
+    margin: 0 0 6px;
+    color: #FFFFFF;
+    font-size: clamp(26px, 4vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+}
+
+.report-intro p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.report-card {
+    display: grid;
+    gap: 18px;
+    width: 100%;
+    padding: 38px 24px 32px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 18px;
+    background: #FFFFFF;
+    box-shadow: 0 22px 48px rgba(19, 0, 69, 0.3);
+    color: #334155;
+}
+
+.report-field {
+    display: grid;
+    gap: 6px;
+}
+
+.report-field label {
+    color: #475569;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.report-field input,
+.report-field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 11px;
+    border: 1px solid #D5DAE2;
+    border-radius: 11px;
+    outline: none;
+    background: #F8FAFC;
+    color: #1E293B;
+    font: inherit;
+    font-size: 12px;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.report-field input {
+    min-height: 43px;
+}
+
+.report-field textarea {
+    min-height: 86px;
+    resize: vertical;
+}
+
+.report-field input::placeholder,
+.report-field textarea::placeholder {
+    color: #9AA4B2;
+    opacity: 1;
+}
+
+.report-field input:focus,
+.report-field textarea:focus {
+    border-color: #6500D8;
+    box-shadow: 0 0 0 3px rgba(101, 0, 216, 0.12);
+}
+
+.report-submit {
+    display: inline-flex;
+    min-width: 128px;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    justify-self: center;
+    margin-top: 2px;
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: #5B00D1;
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.report-submit:hover {
+    transform: translateY(-1px);
+    background: #4700A8;
+}
+
+.report-submit:focus-visible {
+    outline: 3px solid #B794F4;
+    outline-offset: 3px;
+}
+
+.report-submit svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+.report-status {
+    min-height: 16px;
+    margin: -8px 0 0;
+    color: #B91C1C;
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.report-footer {
+    margin-top: auto;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 10px;
+    text-align: center;
+}
+
+@media (max-width: 520px) {
+    .studentReportPage {
+        padding: 20px 16px 18px;
+    }
+
+    .report-main {
+        max-width: 440px;
+        padding: 36px 0;
+    }
+    #returnToLogin{
+        display: block;
+    }
+
+    .report-card {
+        gap: 16px;
+        padding: 28px 20px 22px;
+        border-radius: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .report-field input,
+    .report-field textarea,
+    .report-submit {
+        transition: none;
+    }
+}
+#returnToLogin{
+    display: block;
+}
+.report-intro-copy {
+    margin: 20px 0 0;
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.report-form {
+    display: grid;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.report-field label {
+    color: #475569;
+    font-size: 12px;
+}
+
+.report-field input,
+.report-field textarea {
+    min-height: 44px;
+    padding: 11px 12px;
+    border-color: #CBD5E1;
+    border-radius: 10px;
+    background: #F8FAFC;
+    font-size: 13px;
+}
+
+.report-field textarea {
+    min-height: 132px;
+    resize: vertical;
+}
+
+.report-field input:focus,
+.report-field textarea:focus {
+    border-color: #4338CA;
+    box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.12);
+}
+
+.report-submit {
+    min-height: 46px;
+    justify-self: start;
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: #4338CA;
+}
+
+.report-submit:hover {
+    background: #3730A3;
+}
+
+.report-status {
+    margin: 0;
+    color: #B91C1C;
+}
+
+
+
+@media (max-width: 480px) {
+    .report-submit {
+        width: 100%;
+    }
+    #returnToLogin{
+        display: block;
+    }
+}

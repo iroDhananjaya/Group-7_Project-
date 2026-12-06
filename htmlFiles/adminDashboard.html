@@ -4,58 +4,81 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin Dashboard | Prefects 2026</title>
-
-  <link rel="stylesheet" href="../cssFiles/studentDashboard.css">
   <link rel="stylesheet" href="../cssFiles/adminDashboard.css">
 </head>
-<body>
+<body class="adminPage">
+  <!-- Navigation bar -->
   <header class="topbar">
-    <img class="brand" src="../pictures/logo.jpg" alt="Prefects 2026">
+    <div class="logoContainer">
+      <img class="brand" src="../pictures/logo.jpg" alt="Prefects 2026">
+      <img src="../pictures/logoText.jpg" alt="Rathnaloka" id="logoTextImg">
+    </div>
     <nav class="nav">
       <a class="nav-home" href="adminDashboard.html"><img src="../pictures/home.png" alt="">Home</a>
       <a class="nav-item" href="QRScanner.html"><img src="../pictures/scan.png" alt="">Scan</a>
       <a class="nav-item" href="NewPrefect.html"><img src="../pictures/userplus.png" alt="">New Prefect</a>
       <a class="nav-item" href="registeredPrefects.html"><img src="../pictures/UserRounded.png" alt="">Registered Prefects</a>
-      <a class="nav-item" href="#"><img src="../pictures/adminshield.png" alt="">Admin Settings</a>
-      <a class="nav-item" href="login.html"><img src="../pictures/switchIcon.png" alt="">Switch Roles</a>
-      <a class="nav-item" href="login.html" id="signOut"><img src="../pictures/signOutIcon.png" alt="">Sign Out</a>
+      <a class="nav-item" href="activity.html"><img src="../pictures/adminshield.png" alt="">Admin Settings</a>
+      <a class="nav-item" ><img src="../pictures/switchIcon.png" alt="">Switch Roles</a>
+      <a class="nav-item"  id="signOut"><img src="../pictures/signOutIcon.png" alt="">Sign Out</a>
+      <button class="nav-item" id="menuBtn"><img src="../pictures/menu.png" alt="" ></button>
     </nav>
   </header>
-  
-  <main class="page">
-    <p class="kicker red">Attendance Report</p>
-    <h1>Daily Summary</h1>
 
-    <section class="month-bar" aria-label="Choose day">
-      <button class="arrow" id="prevDay" aria-label="Previous day">&#9664;</button>
-      <div class="day-label">
-        <strong id="dayTitle">30th October 2026</strong>
-        <button class="download-btn" id="downloadBtn">Download Attendance sheet</button>
-        <span id="dayHint">Current Day</span>
+  <!-- Hero header with date picker & CSV export -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="hero-kicker">Attendance Report</p>
+        <h1>Daily Summary</h1>
       </div>
-      <button class="arrow" id="nextDay" aria-label="Next day">&#9654;</button>
+
+      <div class="hero-controls">
+        <div class="day-picker" aria-label="Choose day">
+          <button class="arrow" id="prevDay" aria-label="Previous day">&#8249;</button>
+          <div class="day-label">
+            <strong id="dayTitle">30th October 2026</strong>
+            <span id="dayHint">Current Day</span>
+          </div>
+          <button class="arrow" id="nextDay" aria-label="Next day">&#8250;</button>
+        </div>
+
+        <button class="download-btn" id="downloadBtn">Download Attendance Sheet</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap content">
+    <!-- Three KPI summary cards -->
+    <section class="summary-grid">
+      <div class="summary-card">
+        <div class="icon-tile green-tile"><img src="../pictures/calendarCheckIcon.png" alt=""></div>
+        <p class="summary-number green" id="onTime">0</p>
+        <p class="summary-label">On Time</p>
+        <small class="summary-sub monthText"></small>
+      </div>
+
+      <div class="summary-card">
+        <div class="icon-tile indigo-tile"><img src="../pictures/pieChartIcon.png" alt=""></div>
+        <p class="summary-number navy" id="percent">0%</p>
+        <p class="summary-label">Punctuality Rate</p>
+        <small class="summary-sub monthText"></small>
+      </div>
+
+      <div class="summary-card">
+        <div class="icon-tile red-tile"><img src="../pictures/clockAlertIcon.png" alt=""></div>
+        <p class="summary-number red" id="late">0</p>
+        <p class="summary-label">Late Arrivals</p>
+        <small class="summary-sub monthText"></small>
+      </div>
     </section>
 
-    <section class="stats"> 
-      <div class="card stat">
-        <h2>On time</h2>
-        <p class="big green" id="onTime">0</p>
-      </div>
-      <div class="card stat">
-        <h2>Percentage</h2>
-        <p class="big green" id="percent">0%</p>
-      </div>
-      <div class="card stat">
-        <h2>Late</h2>
-        <p class="big red" id="late">0</p>
-      </div>
-    </section>
-
-    <section class="card chart-card">
-      <div class="chart-head"> 
+    <!-- Attendance chart card -->
+    <section class="panel chart-card">
+      <div class="panel-head">
         <div>
-          <p class="kicker dark">Attendance</p>
-          <h2 class="chart-title">Attendance today</h2>
+          <p class="panel-kicker">Daily Breakdown</p>
+          <h2 class="chart-title">Attendance Today</h2>
         </div>
         <span class="pill" id="totalMarked">Total marked: 0</span>
       </div>
@@ -63,22 +86,53 @@
       <p class="axis-title">Attendance status</p>
     </section>
 
-    <section class="card table-card">
-      <h2 class="table-title">Students Attendance</h2>
-      <p class="table-sub">Attendance list</p>
-      <div class="table-head"><span>STUDENT</span><span>TIME</span></div>
+    <!-- Students attendance roster card -->
+    <section class="panel table-card">
+      <div class="table-header-wrap">
+        <div>
+          <h2 class="table-title">Students Attendance</h2>
+          <p class="table-sub">Verified gate check-in log</p>
+        </div>
+      </div>
 
-      <div class="band green"><span>Attendance On Time</span><span>Before 7.20 a.m</span></div>
+      <div class="table-head">
+        <span>STUDENT</span>
+        <span>CHECK-IN TIME</span>
+      </div>
+
+      <div class="band green">
+        <span>Attendance On Time</span>
+        <span>Before 7.00 a.m</span>
+      </div>
       <div id="onTimeList"></div>
 
-      <div class="band red"><span>Late Attendance</span><span>After 7.20 a.m</span></div>
+      <div class="band red">
+        <span>Late Attendance</span>
+        <span>After 7.00 a.m</span>
+      </div>
       <div id="lateList"></div>
     </section>
   </main>
+  <div id="menuSectionContainer">
+    <button id="closeMenuBtn"><img src="../pictures/cross.png" alt=""></button>
+    <div id="menuSection">
+      
+      <nav class="menuSectionnav">
+        <a  href="QRScanner.html" class="menuSectionItem"><img src="../pictures/scan.png" alt="">Scan</a>
+        <a  href="NewPrefect.html" class="menuSectionItem"><img src="../pictures/userplus.png" alt="">New Prefect</a>
+        <a  href="registeredPrefects.html" class="menuSectionItem"><img src="../pictures/UserRounded.png" alt="">Registered Prefects</a>
+        <a  href="#" class="menuSectionItem"><img src="../pictures/adminshield.png" alt="">Admin Settings</a>
+        <a   class="menuSectionItem"><img src="../pictures/switchIcon.png" alt="">Switch Roles</a>
+        <a   class="menuSectionItem"><img src="../pictures/signOutIcon.png" alt="">Sign Out</a>
+      </nav>
+    </div>
+  </div>
+  
 
   <footer class="footer">&copy; 2026, Group 07. All Rights Reserved.</footer>
   <script type="module" src="../jsFiles/adminDashboard.js"></script>
-  
-  
+  <script type="module" src="../jsFiles/signout.js"></script>
+  <script type="module" src="../jsFiles/createReport.js"></script>
+
 </body>
 </html>

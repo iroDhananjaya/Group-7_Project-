@@ -218,7 +218,6 @@ body {
     font-size: 11px;
     color: #6B7280;
 }
-
 /* ---------- Footer ---------- */
 .footer {
     text-align: center;
@@ -227,6 +226,8 @@ body {
 }
 
 /* ---------- Mobile ---------- */
+
+
 @media (max-width: 640px) {
     .nav-item {
         display: none;

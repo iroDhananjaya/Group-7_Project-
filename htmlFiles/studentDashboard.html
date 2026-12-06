@@ -4,70 +4,106 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Student Dashboard | Prefects 2026</title>
-  <link rel="stylesheet" href="../cssFiles/studentDashboard.css">
+  <link rel="stylesheet" href="../cssFiles/studentPage.css">
+  <link rel="stylesheet" href="../cssFiles/adminDashboard.css">
 </head>
-<body>
+<body class="studentPage">
+  <!-- Navigation bar -->
   <header class="topbar">
-    <img class="brand" src="../pictures/logo.jpg" alt="Prefects 2026">
-    
-
+    <div class="logoContainer">
+      <img class="brand" src="../pictures/logo.jpg" alt="Prefects 2026">
+      <img src="../pictures/logoText.jpg" alt="Rathnaloka" id="logoTextImg">
+    </div>
     <nav class="nav">
       <a class="nav-home" href="studentDashboard.html">Home</a>
-      <img src="../pictures/user.png" alt="User" class="hRibbonIcons"><span class="nav-item" id="userName">Student</span>
-      <div class="nav-item" id="switchRoles"><img src="../pictures/refresh-cw.png" alt="switch roles" class="hRibbonIcons"> Switch Roles</div>
-      <div  class="nav-item" id="signOut"><img src="../pictures/log-out.png" alt="sign out" class="hRibbonIcons"> Sign Out</div>
+      <a class="nav-item" href="studentReportPage.html">Report an Issue</a>
+      <span class="nav-item" style="display: flex; align-items: center;">
+        <img src="../pictures/userIcon.png" alt="">
+        <span id="userName">Student</span>
+      </span>
+      <button class="nav-item" id="switchRoles"><img src="../pictures/switchIcon.png" alt="" >Switch Roles</button>
+      <button class="nav-item" id="signOut"><img src="../pictures/signOutIcon.png" alt="">Sign Out</button>
+      <button class="nav-item" id="menuBtn"><img src="../pictures/menu.png" alt="" ></button>
     </nav>
-
   </header>
-  <!-- Main Dashboard Content -->
-  <main class="page">
-    <p class="kicker">Attendance Report</p>
-    <h1>Monthly Summary</h1>
 
-    <section class="month-bar" aria-label="Choose month">
-        <button class="arrow" id="prevMonth" aria-label="Previous month">&#9664;</button>
-        <div class="month-label">
-            <strong id="monthTitle">October 2026</strong>
-            <span id="monthHint" style="display: none;">Current month</span>
-        </div>
-        <button class="arrow" id="nextMonth" aria-label="Next month">&#9654;</button>
+  <!-- Header area with month selector -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="hero-kicker">Prefect Attendance Overview</p>
+        <h1>Monthly Summary</h1>
+      </div>
+      <div class="month-picker">
+        <button id="prevMonth" aria-label="Previous month">&#8249;</button>
+        <strong id="monthTitle">October 2026</strong>
+        <button id="nextMonth" aria-label="Next month">&#8250;</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap content">
+    <!-- Three summary cards -->
+    <section class="summary-grid">
+      <div class="summary-card">
+        <div class="icon-tile green-tile"><img src="../pictures/calendarCheckIcon.png" alt=""></div>
+        <p class="summary-number green" id="onTime">0</p>
+        <p class="summary-label">Days Attended</p>
+        <p class="summary-sub" id="daysSub">Out of 20 school duty days</p>
+      </div>
+      <div class="summary-card">
+        <div class="icon-tile indigo-tile"><img src="../pictures/pieChartIcon.png" alt=""></div>
+        <p class="summary-number navy" id="percent">0%</p>
+        <p class="summary-label">On-time Rate</p>
+        <p class="summary-sub standing" id="standing">Good Standing</p>
+      </div>
+      <div class="summary-card">
+        <div class="icon-tile red-tile"><img src="../pictures/clockAlertIcon.png" alt=""></div>
+        <p class="summary-number red" id="late">0</p>
+        <p class="summary-label">Late Arrivals</p>
+        <p class="summary-sub">Checked in after 7:15 AM</p>
+      </div>
     </section>
 
-    <section class="stats">
-        <div class="card stat">
-            <h2>On time</h2>
-            <p class="big green" id="onTime">0</p>
-            <small class="monthText"></small>
+    <!-- Weekly chart -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>On-time attendance in the Month</h2>
+          <p class="panel-sub">Weekly punctuality breakdown (Days before 7:15 AM) &bull; <span id="chartMonth">October 2026</span></p>
         </div>
-        <div class="card stat">
-            <h2>Attendance Percentage</h2>
-            <p class="big green" id="percent">0%</p>
-            <small class="monthText"></small>
-        </div>
-        <div class="card stat">
-            <h2>Late</h2>
-            <p class="big red" id="late">0</p>
-            <small class="monthText"></small>
-        </div>
+        <span class="target-pill">Target: 5 Days / Week</span>
+      </div>
+      <div class="weeks" id="weeks" role="img" aria-label="On-time days per week"></div>
+      <div class="week-names" id="weekNames"></div>
     </section>
 
-    <section class="card chart-card">
-        <div class="chart-head">
-            <div>
-                <p class="kicker dark">Attendance</p>
-                <h2 class="chart-title">On-time attendance per week this month</h2>
-            </div>
-            <span class="pill" id="totalMarked">Total marked: 0</span>
-        </div>
-        <div class="chart" id="chart" role="img" aria-label="On-time attendance per week"></div>
-        <p class="axis-title">Week number</p>
+    <!-- Duty card -->
+    <section class="panel duty">
+      <div class="icon-tile navy-tile"><img src="../pictures/pinIcon.png" alt=""></div>
+      <div class="duty-text">
+        <p><strong><span id="dutyName">Student</span></strong></p>
+        <p>Assigned Station: <strong>Main Gate &amp; Flagstaff</strong></p>
+      </div>
+      <button class="qr-btn" id="showQr"><img src="../pictures/qrIcon.png" alt="">Show Duty QR Badge</button>
     </section>
   </main>
+  <div id="menuSectionContainer">
+    <button id="closeMenuBtn"><img src="../pictures/cross.png" alt=""></button>
+    <div id="menuSection">
+      
+      <nav class="menuSectionnav">
+        <a href="studentReportPage.html" class="menuSectionItem"><img src="../pictures/adminshield.png" alt="">Report an Issue</a>
+        <button class="menuSectionItem" id="switchRoles" style="background: none; border: none; cursor: pointer;"><img src="../pictures/switchIcon.png" alt="" >Switch Roles</button>
+        <button class="menuSectionItem" id="signOut" style="background: none; border: none; cursor: pointer;"><img src="../pictures/signOutIcon.png" alt="">Sign Out</button>
+        
+      </nav>
+    </div>
+  </div>
 
   <footer class="footer">&copy; 2026, Group 07. All Rights Reserved.</footer>
-  <!--<script src="../jsFiles/studentDashboard.js"></script> -->
   <script type="module" src="../jsFiles/signout.js"></script>
-  <!-- <script type="module" src="../jsFiles/studentDashboard1.js"></script> -->
   <script type="module" src="../jsFiles/studentDashboard.js"></script>
+  
 </body>
 </html>

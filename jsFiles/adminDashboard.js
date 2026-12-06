@@ -14,19 +14,49 @@ const chart = document.getElementById('chart');
 const onTimeList = document.getElementById('onTimeList');
 const lateList = document.getElementById('lateList');
 
-const currentDay = new Date();
-currentDay.setHours(0, 0, 0, 0);
+const closeMenuBtn = document.getElementById("closeMenuBtn");
+const menuSectionContainer = document.getElementById("menuSectionContainer");
+const menuBtn = document.getElementById("menuBtn");
+
+menuBtn.addEventListener('click', ()=>{
+    menuSectionContainer.style = "display:block;";
+});
+
+closeMenuBtn.addEventListener('click', ()=>{
+    menuSectionContainer.style = "display:none;";
+});
+
+function getColomboDateOnly(date = new Date()) {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Colombo',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+    }).formatToParts(date).reduce((values, part) => {
+        values[part.type] = part.value;
+        return values;
+    }, {});
+
+    return new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day)));
+}
+
+const currentDay = getColomboDateOnly();
 let viewedDay = new Date(currentDay);
 
 function toDateOnly(date) {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
+    const year = date.getUTCFullYear();
+    const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(date.getUTCDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
+}
+
+function getViewedDateOnly() {
+    return toDateOnly(viewedDay);
 }
 
 function formatDay(date) {
     return date.toLocaleDateString('en-GB', {
+        timeZone: 'UTC',
         year: 'numeric',
         month: 'long',
         day: '2-digit'
@@ -34,9 +64,9 @@ function formatDay(date) {
 }
 
 function isCurrentDay(date) {
-    return date.getFullYear() === currentDay.getFullYear()
-        && date.getMonth() === currentDay.getMonth()
-        && date.getDate() === currentDay.getDate();
+    return date.getUTCFullYear() === currentDay.getUTCFullYear()
+        && date.getUTCMonth() === currentDay.getUTCMonth()
+        && date.getUTCDate() === currentDay.getUTCDate();
 }
 
 const colomboTimeFormatter = new Intl.DateTimeFormat('en-GB', {
@@ -64,12 +94,20 @@ function formatColomboTime(markedDate) {
 }
 
 prevDayBtn.addEventListener('click', () => {
-    viewedDay = new Date(viewedDay.getFullYear(), viewedDay.getMonth(), viewedDay.getDate() - 1);
+    viewedDay = new Date(Date.UTC(
+        viewedDay.getUTCFullYear(),
+        viewedDay.getUTCMonth(),
+        viewedDay.getUTCDate() - 1
+    ));
     updateDay();
 });
 nextDayBtn.addEventListener('click', () => {
     if (!isCurrentDay(viewedDay)) {
-        viewedDay = new Date(viewedDay.getFullYear(), viewedDay.getMonth(), viewedDay.getDate() + 1);
+        viewedDay = new Date(Date.UTC(
+            viewedDay.getUTCFullYear(),
+            viewedDay.getUTCMonth(),
+            viewedDay.getUTCDate() + 1
+        ));
         updateDay();
     }
 });
@@ -123,7 +161,6 @@ async function getLateCount() {
 async function updateDay() {
     const dateOnly = toDateOnly(viewedDay);
     const label = formatDay(viewedDay);
-
     dayTitle.textContent = label;
     monthLabels.forEach((element) => {
         element.textContent = label;
@@ -166,8 +203,8 @@ async function updateDay() {
                 <div class="bar" style="height:${total > 0 ? (onTimeRecords.length / total) * 85 : 0}%"></div>
             </div>
             <div class="bar-col" title="Late: ${lateRecords.length}">
-                <span class="bar-value">${lateRecords.length}</span>
-                <div class="bar" style="height:${total > 0 ? (lateRecords.length / total) * 85 : 0}%; background-color: #C40000;"></div>
+                <span class="bar-value red">${lateRecords.length}</span>
+                <div class="bar red" style="height:${total > 0 ? (lateRecords.length / total) * 85 : 0}%"></div>
             </div>`;
 
         await renderAttendanceLists(onTimeRecords, lateRecords);
@@ -207,11 +244,11 @@ async function renderAttendanceLists(onTimeRecords, lateRecords) {
     }).join('');
 
     onTimeList.innerHTML = renderRows(onTimeRecords) || '<div class="table-row"><span>No records</span><span>—</span></div>';
-    lateList.innerHTML = renderRows(lateRecords) || '<div class="table-row"><span>No records</span><span>—</span></div>';
+    lateList.innerHTML = renderRows(lateRecords) || '<div class="table-row" ><span>No records</span><span>—</span></div>';
 }
 
 initializeDashboard().catch((error) => {
     console.error('Error initializing admin dashboard:', error);
 });
-
+export { currentDay, viewedDay, getViewedDateOnly, formatColomboTime };
 updateDay();
