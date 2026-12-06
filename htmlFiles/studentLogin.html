@@ -6,60 +6,24 @@
         <title>Student Login</title>
         <link rel="stylesheet" href="/Group-7_Project-/cssFiles/stuAndAdmLogin.css">
     </head>
-    <body class="authPage">
-        <main class="authShell">
-            <header class="authHero">
-                <div class="authHeader">
-                    <a class="authBrand" href="/Group-7_Project-/index.html" aria-label="Rathnaloka Prefects home">
-                        <img src="/Group-7_Project-/pictures/logo.jpg" alt="">
-                        <span>
-                            <strong>Rathnaloka College</strong>
-                            <small>Prefects 2026</small>
-                        </span>
-                    </a>
-                    <a class="roleLoginLink" href="/Group-7_Project-/htmlFiles/adminLogin.html">
-                        Admin Login
-                    </a>
-                </div>
-
-                <div class="authIntro">
-                    <span class="portalBadge">Prefects Guild Member Portal</span>
-                    <h1>Welcome Student</h1>
-                    <p>Sign in with your email and password to view monthly attendance and your QR duty pass.</p>
-                </div>
-            </header>
-
-            <div class="authCardWrap">
-                <section class="authCard" aria-labelledby="studentLoginTitle">
-                    <h2 id="studentLoginTitle" class="visuallyHidden">Student sign in</h2>
-                    <div id="loginForm" class="authForm">
-                        <div class="authField">
-                            <label for="Studentemail">Email address</label>
-                            <div class="authInputWrap">
-                                <span class="fieldIcon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                                        <path d="m3 7 9 6 9-6"></path>
-                                    </svg>
-                                </span>
-                                <input type="email" id="Studentemail" name="username" placeholder="Enter your student email" autocomplete="username" required>
-                            </div>
-                        </div>
-                        <div class="authField">
-                            <label for="Studentpassword">Password</label>
-                            <div class="authInputWrap">
-                                <span class="fieldIcon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <rect x="4" y="10" width="16" height="11" rx="2"></rect>
-                                        <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
-                                    </svg>
-                                </span>
-                                <input type="password" id="Studentpassword" name="password" placeholder="Enter your password" autocomplete="current-password" required>
-                            </div>
-                        </div>
-                        <button type="button" id="signInBtn" class="authSubmitButton">
-                            Login <span aria-hidden="true">→</span>
-                        </button>
+    <body>
+        <div id="headRibbon">
+            <div id="logo">
+                <img src="/Group-7_Project-/pictures/brandMark.png" alt="Logo" >
+                <p>Group 07 Portal<br /><span>Secure Management System</span></p>
+            </div>
+            <div id="ribbonText">
+                <div id="Htext1">Secure access</div>
+                <div id="Htext2">2026</div>
+            </div>
+        </div>
+        <div id="loginContainer">
+            <h1>Student Login</h1>
+            <h5>Enter Username and Password to get access to the system</h5>
+            <div id="loginForm">
+                    <div class="inputField">
+                        <div class="inputLabel"><label for="Studentemail">Username</label></div>
+                        <input type="email" id="Studentemail" name="username" placeholder="Enter your Email as username" class="loginInput" required>
                     </div>
 
                     <div class="roleSwitch">
