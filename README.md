@@ -1,5 +1,5 @@
 # Group-7_Project-
-For Group 12 Web Development Project
+For Group 07 Web Development Project
 
 ## QR attendance setup
 
